@@ -25,7 +25,7 @@ O preço de referência na modalidade padrão é **US$ 0,02 por milhão de token
     .\.venv\Scripts\python.exe classificar_temas.py
 
 3. O programa registra no banco os IDs da amostra e os tokens informados pela API. O resultado em JSON mostra tema, similaridade, custo de referência e projeção. Rodar novamente com o mesmo catálogo recupera o piloto do banco e não faz novas chamadas.
-4. Abra [consultar_temas.sql](sql/consultar_temas.sql) no SQL Editor. O primeiro bloco mostra a cobertura por tema, incluindo pendentes e proposições sem ementa. O segundo mostra as proposições de Tecnologia e pode alimentar um alerta na Etapa 5.
+4. Abra [consultar_temas.sql](sql/consultar_temas.sql) no SQL Editor. O primeiro bloco mostra a cobertura por tema, incluindo pendentes e proposições sem ementa. O segundo mostra os rótulos a revisar. O terceiro lista candidatas de Tecnologia para revisão editorial antes de usar um alerta na Etapa 5.
 5. Depois de conferir a qualidade e o custo de ampliação, use o modo abaixo para processar mais um grupo de pendentes. O limite explícito admite de 1 a 100 ementas por execução.
 
     .\.venv\Scripts\python.exe classificar_temas.py --lote --limite 100
@@ -48,3 +48,5 @@ A OpenAI informou **856 tokens de entrada** no total. Foram **389** para os dez 
 A consulta da Ouro mostrou as dez classificações, **6.132 pendentes** e **57 sem ementa**. A revisão das ementas encontrou limitações práticas. O PL 5830/2026 trata da jornada em serviços de saúde e recebeu Saúde. A ata nº 179/2026 recebeu Tecnologia com uma ementa que informa apenas o número da ata. O tema escolhido por cosseno é uma hipótese. Em ementas procedimentais, vale revisar a matéria principal antes de usar a classificação em alertas.
 
 [Resultado do piloto com IDs, temas e similaridades](evidencias/piloto-etapa4.json) · [Consulta do relatório](sql/consultar_temas.sql)
+
+[Revisão das dez ementas e efeito da triagem](evidencias/revisao-qualidade-temas.md)
