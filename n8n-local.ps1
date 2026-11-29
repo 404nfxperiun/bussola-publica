@@ -14,6 +14,17 @@ $env:N8N_DIAGNOSTICS_ENABLED = 'false'
 $env:N8N_VERSION_NOTIFICATIONS_ENABLED = 'false'
 $env:NODES_EXCLUDE = '["n8n-nodes-base.localFileTrigger"]'
 
+# Reusa a instalação particular do projeto quando um caminho local foi salvo.
+if (-not $Binario) {
+    $registro = Join-Path $env:N8N_USER_FOLDER 'binario.txt'
+    if (Test-Path -LiteralPath $registro -PathType Leaf) {
+        $candidato = (Get-Content -LiteralPath $registro -Raw).Trim()
+        if ($candidato -and (Test-Path -LiteralPath $candidato -PathType Leaf)) {
+            $Binario = $candidato
+        }
+    }
+}
+
 function Invoke-BussolaN8n([string[]]$Argumentos) {
     if ($Binario) {
         & $Binario @Argumentos
