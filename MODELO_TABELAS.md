@@ -46,3 +46,12 @@ O relacionamento entre partido e despesa passa pelo deputado: `despesas.deputado
 - A visão `public.bussola_leitura` combina a carga publicada mais recente com os respectivos indicadores por `lote_id`. Exibe `inicio`, `fim`, `deputados`, `partidos`, `publicado_em`, `dia`, `proposicoes`, `votacoes`, `despesas`, `valor_documentos`.
 
 [Guia da Etapa 3](ETAPA_3_MEDALHAO.md) · [Consultas de verificação](sql/verificar_etapa3.sql)
+
+## Extensão da Etapa 4 — classificação temática
+
+| Objeto | Colunas e relacionamentos |
+|---|---|
+| `prata.temas_embedding` | `catalogo`, `codigo`, `nome`, `descricao`, `modelo` e `embedding`. A chave primária é `(catalogo, codigo)`. |
+| `prata.proposicoes` | Recebe `tema_catalogo`, `tema_codigo`, `similaridade_tema`, `ementa_embedding` e `classificado_em`. A chave estrangeira composta aponta para `prata.temas_embedding(catalogo, codigo)`. Alterar a ementa limpa os valores calculados. |
+| `prata.pilotos_tema` | `catalogo` é a chave primária. `proposicoes` guarda os dez IDs da amostra. `tokens_temas`, `tokens_ementas` e `executado_em` registram o uso. |
+| `ouro.proposicoes_por_tema` | Visão interna com `dia`, `tema_catalogo`, `tema_codigo`, `tema`, `situacao` e `quantidade`. Usa a chave composta do tema para mostrar seu nome e inclui a situação das proposições ainda sem classificação. |

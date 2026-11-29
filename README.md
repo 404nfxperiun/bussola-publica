@@ -11,6 +11,13 @@ O banco PostgreSQL recebeu **30 dias de dados**, de **20 de outubro a 18 de nove
 - [Modelo das tabelas, colunas e relacionamentos](MODELO_TABELAS.md)
 - [Relatório da carga com aceites e rejeições](evidencias/carga-etapa3-30d.json)
 
+## Etapa 4 no Supabase
+
+A camada de IA usa embeddings das ementas e dos dez temas para classificar proposições por similaridade de cosseno. O relatório agrupa a contagem por tema e permite filtrar Tecnologia. O guia explica como rodar o piloto de dez e medir os tokens antes de ampliar o lote.
+
+- [Guia do piloto e controle de custo](ETAPA_4_IA.md)
+- [Relatório de cobertura e filtro por Tecnologia](sql/consultar_temas.sql)
+
 ## Onde encontrar
 
 | Item | Arquivo ou pasta |
@@ -55,4 +62,3 @@ Em caso de interrupção, rode o mesmo comando. As partições completas são re
 Para despesas, o endpoint recebe ano e mês. O JSON reúne as respostas mensais dos deputados consultados. A transformação aplica o intervalo do lote pela data do documento. A pasta dados/ está no .gitignore, junto com o ambiente local e arquivos de segredos.
 
 O JSON do n8n é um primeiro fluxo manual que consulta uma página pequena de proposições da Câmara. Ele prepara o ponto de partida para a automação diária da etapa 5. A coleta completa deste piloto foi executada pelo script Python.
-
