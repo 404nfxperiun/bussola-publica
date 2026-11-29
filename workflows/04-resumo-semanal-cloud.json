@@ -63,6 +63,29 @@
         608,
         16
       ]
+    },
+    {
+      "parameters": {
+        "sendTo": "404nf.xperiun@gmail.com",
+        "subject": "={{ \"Bússola Pública | Resumo de \" + String($json.inicio).split('-').reverse().join('/') + \" a \" + String($json.fim).split('-').reverse().join('/') }}",
+        "message": "={{ `<div style=\"margin:0;background:#edf4f2;padding:24px 12px;font-family:Arial,sans-serif;color:#17343d\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #d6e5e1;border-radius:14px;overflow:hidden\"><tr><td style=\"background:#102d37;color:#ffffff;padding:28px 30px\"><div style=\"font-size:14px;font-weight:bold;color:#9ce2cb\">BÚSSOLA PÚBLICA</div><h1 style=\"margin:8px 0 12px;font-size:28px;line-height:1.2\">Resumo semanal da Câmara</h1><p style=\"margin:0;font-size:15px;color:#dcece8\">Período analisado: ${String($json.inicio).split('-').reverse().join('/')} a ${String($json.fim).split('-').reverse().join('/')}</p></td></tr><tr><td style=\"padding:26px 30px\"><p style=\"font-size:15px;line-height:1.55;margin:0 0 20px\">Olá, equipe 404NotFound! Estes são os indicadores dos sete dias mais recentes publicados no Bússola Pública.</p><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;font-size:15px\"><tr><th scope=\"row\" align=\"left\" style=\"padding:12px;border-bottom:1px solid #d6e5e1\">Proposições apresentadas</th><td align=\"right\" style=\"padding:12px;border-bottom:1px solid #d6e5e1;color:#087559;font-weight:bold\">${$json.proposicoes.toLocaleString('pt-BR')}</td></tr><tr><th scope=\"row\" align=\"left\" style=\"padding:12px;border-bottom:1px solid #d6e5e1\">Votações</th><td align=\"right\" style=\"padding:12px;border-bottom:1px solid #d6e5e1;color:#087559;font-weight:bold\">${$json.votacoes.toLocaleString('pt-BR')}</td></tr><tr><th scope=\"row\" align=\"left\" style=\"padding:12px;border-bottom:1px solid #d6e5e1\">Despesas validadas</th><td align=\"right\" style=\"padding:12px;border-bottom:1px solid #d6e5e1;color:#087559;font-weight:bold\">${$json.despesas.toLocaleString('pt-BR')}</td></tr></table><p style=\"margin:25px 0 14px\"><a href=\"https://tbgrjdacfuoyocllkile.supabase.co/functions/v1/bussola-leitura\" style=\"display:inline-block;background:#087559;color:#ffffff;padding:13px 18px;border-radius:6px;text-decoration:none;font-weight:bold\">Consultar os dados de 30 dias</a></p><p style=\"margin:0;color:#4b626b;font-size:13px;line-height:1.45\">Fonte: Dados Abertos da Câmara dos Deputados. Indicadores publicados no Supabase.</p></td></tr></table></div>` }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Bússola Pública"
+        },
+        "resource": "message",
+        "operation": "send",
+        "emailType": "html"
+      },
+      "id": "fa9792f5-f49a-4e70-b998-137f5f2b61e0",
+      "name": "Enviar resumo por Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        464,
+        160
+      ],
+      "webhookId": "9c1131b7-42d4-4427-a5fb-36540355837b"
     }
   ],
   "connections": {
@@ -93,6 +116,17 @@
         [
           {
             "node": "Gerar resumo de sete dias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar resumo de sete dias": {
+      "main": [
+        [
+          {
+            "node": "Enviar resumo por Gmail",
             "type": "main",
             "index": 0
           }

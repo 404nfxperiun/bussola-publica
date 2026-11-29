@@ -45,6 +45,6 @@ O agendamento foi publicado para **segundas-feiras às 08h no horário de Brasí
 
 Para reproduzir em outro workspace, importe o JSON, abra **Executions** após o teste manual e publique o agendamento quando o resultado estiver conferido. A exportação usa `active: false` para nova importação e explicita o fuso `America/Sao_Paulo`. Ela preserva os nós e as conexões, com metadados administrativos da instância omitidos.
 
-A ingestão incremental de 06h usa Python no ambiente local. Para migrar essa carga ao Cloud, o workflow precisa chamar um executor externo que rode os scripts e tenha acesso de carga ao Supabase. O resumo Cloud lê a saída publicada. Para enviá-lo por e-mail à equipe, é necessária uma credencial Gmail autorizada no próprio workspace Cloud.
+A ingestão incremental de 06h usa Python no ambiente local. Para migrar essa carga ao Cloud, o workflow precisa chamar um executor externo que rode os scripts e tenha acesso de carga ao Supabase. O resumo Cloud lê a saída publicada. O rascunho Cloud já liga o resumo ao nó Gmail. O HTML inclui o período analisado, os três indicadores e a consulta pública. O destinatário é a caixa 404NotFound. Para usar a mesma conta como remetente, autorize a conta da equipe em **Enviar resumo por Gmail → Sign in with Google**. Execute o teste, confira a caixa de entrada e publique a versão com e-mail.
 
 [Disponibilidade do nó Execute Command](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executecommand)
