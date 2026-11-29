@@ -31,3 +31,20 @@ O preço de referência na modalidade padrão é **US$ 0,02 por milhão de token
     .\.venv\Scripts\python.exe classificar_temas.py --lote --limite 100
 
 Os testes locais usam respostas simuladas para verificar os índices dos vetores, os tokens e o limite de execução. No Supabase, [verificar_etapa4.sql](sql/verificar_etapa4.sql) usa vetores sintéticos em uma transação revertida para comprovar a escolha por cosseno e a invalidação do tema quando a ementa muda. A medição de custo exige uma chamada real da OpenAI.
+
+## Resultado do piloto real
+
+A OpenAI informou **856 tokens de entrada** no total. Foram **389** para os dez temas e **467** para as dez ementas. Pelo preço de referência do modelo, o piloto custou aproximadamente **US$ 0,00001712**. Com a média da amostra, classificar mil ementas custaria cerca de **US$ 0,000934**. Processar as 6.132 ementas restantes custaria cerca de **US$ 0,00573**, reutilizando os vetores de tema já gravados.
+
+| Tema atribuído | Proposições |
+|---|---:|
+| Assistência Social e Direitos | 1 |
+| Infraestrutura e Transporte | 2 |
+| Saúde | 2 |
+| Tecnologia | 2 |
+| Trabalho e Previdência | 1 |
+| Tributário | 2 |
+
+A consulta da Ouro mostrou as dez classificações, **6.132 pendentes** e **57 sem ementa**. A revisão das ementas encontrou limitações práticas. O PL 5830/2026 trata da jornada em serviços de saúde e recebeu Saúde. A ata nº 179/2026 recebeu Tecnologia com uma ementa que informa apenas o número da ata. O tema escolhido por cosseno é uma hipótese. Em ementas procedimentais, vale revisar a matéria principal antes de usar a classificação em alertas.
+
+[Resultado do piloto com IDs, temas e similaridades](evidencias/piloto-etapa4.json) · [Consulta do relatório](sql/consultar_temas.sql)

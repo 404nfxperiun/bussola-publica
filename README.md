@@ -17,6 +17,7 @@ A camada de IA usa embeddings das ementas e dos dez temas para classificar propo
 
 - [Guia do piloto e controle de custo](ETAPA_4_IA.md)
 - [Relatório de cobertura e filtro por Tecnologia](sql/consultar_temas.sql)
+- [Piloto real de 10 proposições e custo medido](ETAPA_4_IA.md#resultado-do-piloto-real)
 
 ## Onde encontrar
 

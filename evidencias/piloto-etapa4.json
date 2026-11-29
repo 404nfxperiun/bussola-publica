@@ -1,0 +1,65 @@
+{
+  "modo": "piloto",
+  "modelo": "text-embedding-3-small",
+  "catalogo": "889f055bdc63414117c8d13c7a04e97da39864de0beaa374fa7b828a7f4fa8be",
+  "inicio": "2026-10-20",
+  "fim": "2026-11-18",
+  "ementas_elegiveis": 6142,
+  "tokens_temas": 389,
+  "tokens_ementas": 467,
+  "custo_referencia_usd": "0.00001712",
+  "classificacoes": [
+    {
+      "id": 2649060,
+      "tema": "trabalho",
+      "similaridade": 0.475647280080467
+    },
+    {
+      "id": 2650236,
+      "tema": "tributario",
+      "similaridade": 0.308594084773652
+    },
+    {
+      "id": 2650801,
+      "tema": "assistencia",
+      "similaridade": 0.308531137120486
+    },
+    {
+      "id": 2651357,
+      "tema": "tecnologia",
+      "similaridade": 0.357697325409334
+    },
+    {
+      "id": 2652766,
+      "tema": "infraestrutura",
+      "similaridade": 0.272744890926448
+    },
+    {
+      "id": 2652841,
+      "tema": "tributario",
+      "similaridade": 0.277589473507927
+    },
+    {
+      "id": 2653050,
+      "tema": "saude",
+      "similaridade": 0.466169752504521
+    },
+    {
+      "id": 2654817,
+      "tema": "tecnologia",
+      "similaridade": 0.312768834874318
+    },
+    {
+      "id": 2654943,
+      "tema": "infraestrutura",
+      "similaridade": 0.317726649018021
+    },
+    {
+      "id": 2655447,
+      "tema": "saude",
+      "similaridade": 0.378085432727853
+    }
+  ],
+  "estimativa_1000_ementas_usd": "0.00093400",
+  "estimativa_todas_ementas_usd": "0.00573663"
+}
