@@ -329,7 +329,7 @@ def assemble(root, start, end, process, workers):
                 errors.append({"partition": key, "error": str(error)})
                 print(f"Falha em {key}: {error}", file=sys.stderr, flush=True)
             if workers > 1 and (index % 50 == 0 or index == len(pending)):
-                print(f"Partições visitadas: {index}/{len(pending)}", flush=True)
+                print(f"Partições visitadas: {index}/{len(pending)}", file=sys.stderr, flush=True)
     if errors:
         json_save(root / "falhas.json", errors)
         raise ValueError(f"{len(errors)} partições falharam. Confira falhas.json e reexecute o mesmo comando.")

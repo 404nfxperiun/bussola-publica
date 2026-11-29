@@ -1,9 +1,14 @@
 """Verifica a ordem da retomada e o recorte do e-mail semanal."""
 
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import date, timedelta
+from io import StringIO
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from executar_incremental import dias_pendentes
+from extrair import assemble
 from gerar_resumo_semanal import gerar
 
 
@@ -16,6 +21,17 @@ class TesteAutomacao(unittest.TestCase):
         self.assertEqual(dias_pendentes(primeira[-1], alvo, 3),
                          [date(2026, 11, n) for n in (22, 23)])
         self.assertEqual(dias_pendentes(alvo, alvo, 3), [])
+
+    def test_extracao_mantem_stdout_livre_para_json_do_n8n(self):
+        dia = date(2026, 11, 19)
+        saida, progresso = StringIO(), StringIO()
+        def processar(*_args):
+            return {"pages": [], "records": 0}
+        with patch("extrair.records_of", return_value=[{"id": 1}]):
+            with redirect_stdout(saida), redirect_stderr(progresso):
+                assemble(Path("."), dia, dia, processar, 2)
+        self.assertEqual(saida.getvalue(), "")
+        self.assertIn("Partições visitadas:", progresso.getvalue())
 
     def test_resumo_soma_apenas_os_ultimos_sete_dias(self):
         dados = {
