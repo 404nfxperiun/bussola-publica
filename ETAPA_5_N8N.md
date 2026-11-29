@@ -36,3 +36,15 @@ A execução manual nº 2 do n8n publicou o lote incremental de **19/11/2026** n
 ![Execução do workflow incremental concluída no n8n](evidencias/n8n-execucao-sucesso.png)
 
 O workflow diário foi publicado na instância local às **06h**, no fuso `America/Sao_Paulo`. Os JSONs do repositório são exportações da instância, com o estado de publicação desativado para permitir importação em outro ambiente. O teste de e-mail pelo Gmail chegou à caixa do projeto. O workflow semanal do n8n aguarda vinculação da credencial Gmail OAuth2 para ser publicado.
+
+## Resumo semanal no n8n Cloud
+
+O workspace oficial é [404NotFound no n8n Cloud](https://nf404-xperiun.app.n8n.cloud/workflow/xyIx1sAlWv5NEiPp). O [workflow exportado](workflows/04-resumo-semanal-cloud.json) usa Schedule Trigger, HTTP Request e Code. O HTTP consulta o endereço público do Supabase e tenta novamente em caso de falha. O código confere a janela de 30 dias, valida a presença dos sete dias mais recentes e soma as contagens. O resultado fica no histórico da execução. A janela do resumo segue a última data publicada no banco.
+
+O agendamento foi publicado para **segundas-feiras às 08h no horário de Brasília**. A [execução 1](https://nf404-xperiun.app.n8n.cloud/workflow/xyIx1sAlWv5NEiPp/executions/1) concluiu com sucesso em 3,159 segundos. O resultado foi conferido com os dados publicados de **13 a 19/11/2026**, que somaram **1.914 proposições, 210 votações e 933 despesas**.
+
+Para reproduzir em outro workspace, importe o JSON, abra **Executions** após o teste manual e publique o agendamento quando o resultado estiver conferido. A exportação usa `active: false` para nova importação e explicita o fuso `America/Sao_Paulo`. Ela preserva os nós e as conexões, com metadados administrativos da instância omitidos.
+
+A ingestão incremental de 06h usa Python no ambiente local. Para migrar essa carga ao Cloud, o workflow precisa chamar um executor externo que rode os scripts e tenha acesso de carga ao Supabase. O resumo Cloud lê a saída publicada. Para enviá-lo por e-mail à equipe, é necessária uma credencial Gmail autorizada no próprio workspace Cloud.
+
+[Disponibilidade do nó Execute Command](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executecommand)

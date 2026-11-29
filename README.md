@@ -51,6 +51,14 @@ O fluxo incremental publicou 19/11/2026 no Supabase. A janela pública avançou 
 
 ![n8n mostrando a execução bem-sucedida do fluxo incremental](evidencias/n8n-execucao-sucesso.png)
 
+## n8n Cloud oficial da 404NotFound
+
+O [Resumo semanal no n8n Cloud](https://nf404-xperiun.app.n8n.cloud/workflow/xyIx1sAlWv5NEiPp) está publicado para **segunda-feira às 08h**, no horário de Brasília. Ele consulta a janela pública de 30 dias do Supabase e soma os sete dias mais recentes publicados. O resultado fica no histórico de execuções do n8n.
+
+- [JSON exportado do resumo Cloud](workflows/04-resumo-semanal-cloud.json)
+- [Execução de teste concluída no Cloud](https://nf404-xperiun.app.n8n.cloud/workflow/xyIx1sAlWv5NEiPp/executions/1)
+- [Funcionamento, limites e instruções](ETAPA_5_N8N.md#resumo-semanal-no-n8n-cloud)
+
 ## Onde encontrar
 
 | Item | Arquivo ou pasta |

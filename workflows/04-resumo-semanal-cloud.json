@@ -1,0 +1,115 @@
+{
+  "name": "Bússola Pública | Resumo semanal",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "4315a0a5-3e31-4e84-a4f0-0117efc13be1",
+      "name": "Segunda às 08h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        16,
+        -64
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "f2e63c21-e401-4f29-9015-b004dc7afe98",
+      "name": "Teste manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        16,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://tbgrjdacfuoyocllkile.supabase.co/functions/v1/bussola-leitura",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "id": "21d030d6-2469-46ae-8838-30ef2c11a2a8",
+      "name": "Consultar Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const dados = $input.first().json;\nif (dados.dias !== 30 || !Array.isArray(dados.indicadores) || dados.indicadores.length !== 30) {\n  throw new Error('A consulta do Supabase precisa retornar os 30 dias publicados.');\n}\nconst fim = Date.parse(dados.fim + 'T00:00:00Z');\nif (!Number.isFinite(fim)) throw new Error('Data final do Supabase inválida.');\nconst porDia = new Map(dados.indicadores.map(linha => [linha.dia, linha]));\nconst semana = Array.from({length: 7}, (_, i) => new Date(fim - (6 - i) * 86400000).toISOString().slice(0,10));\nconst totais = {proposicoes: 0, votacoes: 0, despesas: 0};\nfor (const dia of semana) {\n  const linha = porDia.get(dia);\n  if (!linha) throw new Error('Falta o indicador de ' + dia + '.');\n  for (const campo of Object.keys(totais)) {\n    if (!Number.isSafeInteger(linha[campo]) || linha[campo] < 0) throw new Error('Indicador inválido: ' + campo);\n    totais[campo] += linha[campo];\n  }\n}\nreturn [{json:{inicio:semana[0],fim:dados.fim,...totais,consulta:'https://tbgrjdacfuoyocllkile.supabase.co/functions/v1/bussola-leitura'}}];"
+      },
+      "id": "00a411d6-3775-4262-bb0d-3f0e0c36c429",
+      "name": "Gerar resumo de sete dias",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        16
+      ]
+    }
+  ],
+  "connections": {
+    "Segunda às 08h": {
+      "main": [
+        [
+          {
+            "node": "Consultar Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Teste manual": {
+      "main": [
+        [
+          {
+            "node": "Consultar Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar Supabase": {
+      "main": [
+        [
+          {
+            "node": "Gerar resumo de sete dias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timezone": "America/Sao_Paulo",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all"
+  },
+  "pinData": {}
+}
