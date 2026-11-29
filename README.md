@@ -20,6 +20,29 @@ A camada de IA usa embeddings das ementas e dos dez temas para classificar propo
 - [Piloto real de 10 proposições e custo medido](ETAPA_4_IA.md#resultado-do-piloto-real)
 - [Revisão da qualidade temática e triagem](evidencias/revisao-qualidade-temas.md)
 
+## Como as etapas se conectam
+
+```mermaid
+flowchart LR
+    A["API da Câmara"] --> B["Python · requests"]
+    B --> C["JSONs e manifestos locais"]
+    C --> D["Pandas · validação"]
+    D --> E["Supabase · Bronze e Prata"]
+    E --> F["Ouro · indicadores"]
+    F --> G["Consulta pública · 30 dias"]
+    E --> H["OpenAI · vetor por ementa"]
+    H --> I["pgvector · tema por cosseno"]
+    I --> J["Relatório de temas e revisão"]
+    N["n8n · 06h"] --> B
+    G --> M["n8n · resumo semanal por e-mail"]
+```
+
+- **Rastreabilidade.** O JSON e os manifestos preservam a resposta original e permitem repetir a transformação sem buscar novamente as páginas confirmadas.
+- **Modelagem.** A Prata mantém as chaves entre partidos, deputados, despesas, proposições e votações. O diagrama e as consultas usam esse modelo. [Colunas e relacionamentos](MODELO_TABELAS.md)
+- **IA aplicada.** Usamos embeddings para comparar ementas com dez temas, que podem ser usados como filtro. O piloto mediu consumo e sinalizou rótulos procedimentais para revisão.
+- **Entradas da IA.** A API de embeddings recebe a ementa completa ou o nome do tema seguido de ponto e da descrição do tema, por exemplo `Saúde. SUS, hospitais, medicamentos, vacinação, vigilância sanitária, saúde mental, assistência e prevenção de doenças.` O Caminho A usa esses textos como entrada e a escolha do tema é feita por similaridade de cosseno no pgvector. [Catálogo completo](temas.json)
+- **Automação.** O n8n aciona a carga incremental às 06h, no horário de Brasília. O resumo semanal por Gmail usa um fluxo separado e requer OAuth2 no n8n. [Instalação e execução](ETAPA_5_N8N.md)
+
 ## Onde encontrar
 
 | Item | Arquivo ou pasta |
