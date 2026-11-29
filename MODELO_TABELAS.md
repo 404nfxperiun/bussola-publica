@@ -43,7 +43,7 @@ O relacionamento entre partido e despesa passa pelo deputado: `despesas.deputado
 
 - `ouro.cargas_publicadas.lote_id` aponta para `bronze.lotes.id`. Como também é chave primária, cada lote de origem pode ter no máximo uma publicação.
 - `ouro.indicadores_diarios.lote_id` aponta para `ouro.cargas_publicadas.lote_id`. Cada lote publicado pode ter vários indicadores diários, com uma linha por data. Os totais diários derivam da Prata.
-- A visão `public.bussola_leitura` combina a carga publicada mais recente com os respectivos indicadores por `lote_id`. Exibe `inicio`, `fim`, `deputados`, `partidos`, `publicado_em`, `dia`, `proposicoes`, `votacoes`, `despesas`, `valor_documentos`.
+- A visão `public.bussola_leitura` seleciona a última janela completa de 30 dias consecutivos, combinando os dias das cargas publicadas por `lote_id`. Exibe `inicio`, `fim`, `deputados`, `partidos`, `publicado_em`, `dia`, `proposicoes`, `votacoes`, `despesas`, `valor_documentos`.
 
 [Guia da Etapa 3](ETAPA_3_MEDALHAO.md) · [Consultas de verificação](sql/verificar_etapa3.sql)
 

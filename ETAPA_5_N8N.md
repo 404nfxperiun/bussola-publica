@@ -26,3 +26,5 @@ O teste de entrega manual pelo Gmail chegou à caixa da equipe com o resumo de 1
 A interface local está em `http://localhost:5678`. A execução às 06h depende de o n8n estar rodando, com rede e máquina disponíveis. O nó Execute Command é habilitado nessa instalação local para reaproveitar os scripts Python. A execução se limita a comandos fixos da pasta do projeto. A interface escuta apenas no computador local.
 
 [Configuração do agendamento do n8n](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/) · [Credencial Google no n8n](https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/)
+
+O [teste SQL da janela pública](sql/verificar_etapa5.sql) simula um dia consecutivo e depois uma data separada por uma lacuna. O teste confirma que a consulta avança um dia, mantém 30 datas e ignora o salto. A transação é revertida.
