@@ -11,6 +11,8 @@ O banco PostgreSQL recebeu **30 dias de dados**, de **20 de outubro a 18 de nove
 - [Modelo das tabelas, colunas e relacionamentos](MODELO_TABELAS.md)
 - [Relatório da carga com aceites e rejeições](evidencias/carga-etapa3-30d.json)
 
+![Recorte da resposta pública do Supabase com os metadados do lote e dois indicadores diários](evidencias/consulta-supabase-30-dias.png)
+
 ## Etapa 4 no Supabase
 
 A camada de IA usa embeddings das ementas e dos dez temas para classificar proposições por similaridade de cosseno. O relatório agrupa a contagem por tema e permite filtrar Tecnologia. O guia explica como rodar o piloto de dez e medir os tokens antes de ampliar o lote.

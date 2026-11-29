@@ -8,6 +8,8 @@ O workflow [Ingestão incremental diária](workflows/02-ingestao-incremental.jso
 
 O [workflow de e-mail](workflows/03-resumo-semanal-email.json) foi preparado para segunda-feira às 08h. Ele soma proposições, votações e despesas dos sete dias mais recentes disponíveis na leitura pública. O destinatário é lido de `BUSSOLA_EMAIL_DESTINO` no arquivo local `.env.n8n`. No nó **Enviar resumo no Gmail**, selecione a credencial Gmail OAuth2 da conta remetente, execute um teste manual e publique o fluxo para ativar o agendamento.
 
+O teste de entrega manual pelo Gmail chegou à caixa da equipe com o resumo de 12 a 18/11/2026. A execução automática do e-mail usa a própria credencial OAuth2 no n8n.
+
 ## Como reproduzir em Windows
 
 1. Use Node.js 24 e o ambiente Python descrito no README. O script instala ou reutiliza n8n 2.49.8 via npx.
