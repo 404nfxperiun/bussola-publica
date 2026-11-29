@@ -28,3 +28,11 @@ A interface local está em `http://localhost:5678`. A execução às 06h depende
 [Configuração do agendamento do n8n](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/) · [Credencial Google no n8n](https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/)
 
 O [teste SQL da janela pública](sql/verificar_etapa5.sql) simula um dia consecutivo e depois uma data separada por uma lacuna. O teste confirma que a consulta avança um dia, mantém 30 datas e ignora o salto. A transação é revertida.
+
+## Teste de ponta a ponta
+
+A execução manual nº 2 do n8n publicou o lote incremental de **19/11/2026** no Supabase. A consulta SQL confirmou **523 páginas na Bronze**, **165 proposições**, **110 despesas validadas** e **0 votações** no dia. A janela pública avançou para **21/10 a 19/11/2026**, com 30 dias consecutivos.
+
+![Execução do workflow incremental concluída no n8n](evidencias/n8n-execucao-sucesso.png)
+
+O workflow diário foi publicado na instância local às **06h**, no fuso `America/Sao_Paulo`. Os JSONs do repositório são exportações da instância, com o estado de publicação desativado para permitir importação em outro ambiente. O teste de e-mail pelo Gmail chegou à caixa do projeto. O workflow semanal do n8n aguarda vinculação da credencial Gmail OAuth2 para ser publicado.

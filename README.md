@@ -45,6 +45,12 @@ flowchart LR
 - **Entradas da IA.** A API de embeddings recebe a ementa completa ou o nome do tema seguido de ponto e da descrição do tema, por exemplo `Saúde. SUS, hospitais, medicamentos, vacinação, vigilância sanitária, saúde mental, assistência e prevenção de doenças.` O Caminho A usa esses textos como entrada e a escolha do tema é feita por similaridade de cosseno no pgvector. [Catálogo completo](temas.json)
 - **Automação.** O n8n aciona a carga incremental às 06h, no horário de Brasília. O resumo semanal por Gmail usa um fluxo separado e requer OAuth2 no n8n. [Instalação e execução](ETAPA_5_N8N.md)
 
+## Execução validada no n8n
+
+O fluxo incremental publicou 19/11/2026 no Supabase. A janela pública avançou mantendo 30 dias consecutivos. [Workflow diário](workflows/02-ingestao-incremental.json) · [Guia e evidência da Etapa 5](ETAPA_5_N8N.md#teste-de-ponta-a-ponta)
+
+![n8n mostrando a execução bem-sucedida do fluxo incremental](evidencias/n8n-execucao-sucesso.png)
+
 ## Onde encontrar
 
 | Item | Arquivo ou pasta |
