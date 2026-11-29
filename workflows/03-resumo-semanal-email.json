@@ -1,0 +1,118 @@
+{
+  "id": "bussolaResumoSemanal",
+  "name": "Bússola Pública | Resumo semanal por e-mail",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "5ac5a4ce-a2d2-4930-8d20-cab2798d2149",
+      "name": "Segunda às 08h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b46424fb-0915-4bab-976e-c5d59b14785a",
+      "name": "Teste manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "command": ".venv\\Scripts\\python.exe -B gerar_resumo_semanal.py"
+      },
+      "id": "2735c6e1-47d8-43a0-a4af-9a953a042dbc",
+      "name": "Gerar resumo a partir do Supabase",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        310,
+        70
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ JSON.parse($json.stdout).destino }}",
+        "subject": "={{ JSON.parse($json.stdout).assunto }}",
+        "emailType": "text",
+        "message": "={{ JSON.parse($json.stdout).mensagem }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "abd49dac-2d5f-4c59-9aa1-09e6aef25579",
+      "name": "Enviar resumo no Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        625,
+        70
+      ]
+    }
+  ],
+  "connections": {
+    "Segunda às 08h": {
+      "main": [
+        [
+          {
+            "node": "Gerar resumo a partir do Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Teste manual": {
+      "main": [
+        [
+          {
+            "node": "Gerar resumo a partir do Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar resumo a partir do Supabase": {
+      "main": [
+        [
+          {
+            "node": "Enviar resumo no Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "saveManualExecutions": true
+  },
+  "pinData": {}
+}

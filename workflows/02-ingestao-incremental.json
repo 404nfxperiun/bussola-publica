@@ -1,0 +1,86 @@
+{
+  "id": "bussolaIncremental06",
+  "name": "Bússola Pública | Ingestão incremental diária",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 6,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "a8076929-2859-4949-8167-a92599043685",
+      "name": "Todos os dias às 06h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "07630e98-909a-4c91-bc9d-f3bad9fbb8a7",
+      "name": "Teste manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        170
+      ]
+    },
+    {
+      "parameters": {
+        "command": ".venv\\Scripts\\python.exe -B executar_incremental.py"
+      },
+      "id": "1e295903-995f-4d03-8609-5a7170ac1620",
+      "name": "Coletar e publicar no Supabase",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        320,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Todos os dias às 06h": {
+      "main": [
+        [
+          {
+            "node": "Coletar e publicar no Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Teste manual": {
+      "main": [
+        [
+          {
+            "node": "Coletar e publicar no Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "executionTimeout": 5400,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true
+  },
+  "pinData": {}
+}
