@@ -1,0 +1,52 @@
+[
+  {
+    "codigo": "saude",
+    "nome": "Saúde",
+    "descricao": "SUS, hospitais, medicamentos, vacinação, vigilância sanitária, saúde mental, assistência e prevenção de doenças."
+  },
+  {
+    "codigo": "educacao",
+    "nome": "Educação",
+    "descricao": "Escolas, universidades, ensino básico e superior, docentes, currículo, bolsas, alfabetização e financiamento da educação."
+  },
+  {
+    "codigo": "tributario",
+    "nome": "Tributário",
+    "descricao": "Impostos, taxas, contribuições, isenções fiscais, arrecadação, reforma tributária, ICMS, IBS e Imposto de Renda."
+  },
+  {
+    "codigo": "trabalho",
+    "nome": "Trabalho e Previdência",
+    "descricao": "Emprego, CLT, relações trabalhistas, sindicatos, remuneração, segurança ocupacional, aposentadorias e benefícios previdenciários."
+  },
+  {
+    "codigo": "tecnologia",
+    "nome": "Tecnologia",
+    "descricao": "Inteligência artificial, software, telecomunicações, internet, plataformas digitais, dados pessoais, segurança digital e inovação."
+  },
+  {
+    "codigo": "meio-ambiente",
+    "nome": "Meio Ambiente",
+    "descricao": "Clima, florestas, biodiversidade, poluição, licenciamento ambiental, conservação, resíduos e recursos hídricos."
+  },
+  {
+    "codigo": "seguranca",
+    "nome": "Segurança Pública e Justiça",
+    "descricao": "Polícias, violência, crimes, processo penal, sistema prisional, acesso à justiça e organização do Judiciário."
+  },
+  {
+    "codigo": "assistencia",
+    "nome": "Assistência Social e Direitos",
+    "descricao": "Proteção social, pobreza, inclusão, acessibilidade, famílias, infância, igualdade e direitos humanos."
+  },
+  {
+    "codigo": "infraestrutura",
+    "nome": "Infraestrutura e Transporte",
+    "descricao": "Rodovias, ferrovias, mobilidade urbana, portos, logística, saneamento, energia e obras públicas."
+  },
+  {
+    "codigo": "gestao-publica",
+    "nome": "Gestão Pública",
+    "descricao": "Administração pública, servidores, orçamento, transparência, contratos públicos, fiscalização e organização institucional."
+  }
+]
