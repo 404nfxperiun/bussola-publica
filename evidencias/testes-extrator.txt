@@ -1,0 +1,13 @@
+test_bad_next_cannot_complete (test_extrair.ExtractionTests.test_bad_next_cannot_complete) ... ok
+test_follows_pages_and_preserves_raw_bytes (test_extrair.ExtractionTests.test_follows_pages_and_preserves_raw_bytes) ... ok
+test_non_retryable_http_stops (test_extrair.ExtractionTests.test_non_retryable_http_stops) ... ok
+test_resume_reuses_complete_partition_and_restarts_partial (test_extrair.ExtractionTests.test_resume_reuses_complete_partition_and_restarts_partial) ... ok
+test_timeout_and_503_then_success (test_extrair.ExtractionTests.test_timeout_and_503_then_success) ... Timeout em https://dadosabertos.camara.leg.br/api/v2/deputados; tentativa 2/5 em 1s
+HTTP 503 em https://dadosabertos.camara.leg.br/api/v2/deputados; tentativa 3/5 em 2s
+ok
+test_verify_detects_modified_raw_file (test_extrair.ExtractionTests.test_verify_detects_modified_raw_file) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.148s
+
+OK

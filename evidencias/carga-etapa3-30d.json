@@ -1,0 +1,45 @@
+{
+  "lote_id": "1b5bf674a1e733bc8b7db27984d4f043f5d61450acc2c9bb6d83bb93ccd32f55",
+  "inicio": "2026-10-20",
+  "fim": "2026-11-18",
+  "dias": 30,
+  "paginas": 1116,
+  "carregado": true,
+  "qualidade": {
+    "partidos": {
+      "brutos": 21,
+      "fora_periodo": 0,
+      "invalidos": 0,
+      "duplicados": 0,
+      "aceitos": 21
+    },
+    "deputados": {
+      "brutos": 516,
+      "fora_periodo": 0,
+      "invalidos": 0,
+      "duplicados": 0,
+      "aceitos": 516
+    },
+    "proposicoes": {
+      "brutos": 6199,
+      "fora_periodo": 0,
+      "invalidos": 0,
+      "duplicados": 0,
+      "aceitos": 6199
+    },
+    "votacoes": {
+      "brutos": 1389,
+      "fora_periodo": 0,
+      "invalidos": 0,
+      "duplicados": 0,
+      "aceitos": 1389
+    },
+    "despesas": {
+      "brutos": 12819,
+      "fora_periodo": 5446,
+      "invalidos": 173,
+      "duplicados": 1,
+      "aceitos": 7199
+    }
+  }
+}

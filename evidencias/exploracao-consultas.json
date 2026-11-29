@@ -1,0 +1,229 @@
+{
+  "deputados": {
+    "endpoint": "https://dadosabertos.camara.leg.br/api/v2/deputados?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=id&itens=2",
+    "keys": [
+      "email",
+      "id",
+      "idLegislatura",
+      "nome",
+      "siglaPartido",
+      "siglaUf",
+      "uri",
+      "uriPartido",
+      "urlFoto"
+    ],
+    "sample": [
+      {
+        "id": 62881,
+        "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/37903"
+      },
+      {
+        "id": 66385,
+        "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/37903"
+      }
+    ],
+    "next": "https://dadosabertos.camara.leg.br/api/v2/deputados?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=id&pagina=2&itens=2",
+    "last": "https://dadosabertos.camara.leg.br/api/v2/deputados?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=id&pagina=257&itens=2"
+  },
+  "partidos": {
+    "endpoint": "https://dadosabertos.camara.leg.br/api/v2/partidos?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=sigla&itens=2",
+    "keys": [
+      "id",
+      "nome",
+      "sigla",
+      "uri"
+    ],
+    "sample": [
+      {
+        "id": 36898
+      },
+      {
+        "id": 37905
+      }
+    ],
+    "next": "https://dadosabertos.camara.leg.br/api/v2/partidos?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=sigla&pagina=2&itens=2",
+    "last": "https://dadosabertos.camara.leg.br/api/v2/partidos?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=sigla&pagina=11&itens=2"
+  },
+  "proposicoes": {
+    "endpoint": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-11-12&dataApresentacaoFim=2026-11-18&ordenarPor=id&itens=2",
+    "keys": [
+      "ano",
+      "codTipo",
+      "dataApresentacao",
+      "ementa",
+      "id",
+      "numero",
+      "siglaTipo",
+      "uri"
+    ],
+    "sample": [
+      {
+        "id": 2653051,
+        "ano": 2026,
+        "dataApresentacao": "2026-11-12T09:28"
+      },
+      {
+        "id": 2653052,
+        "ano": 2026,
+        "dataApresentacao": "2026-11-12T09:05"
+      }
+    ],
+    "next": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-11-12&dataApresentacaoFim=2026-11-18&ordenarPor=id&pagina=2&itens=2",
+    "last": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-11-12&dataApresentacaoFim=2026-11-18&ordenarPor=id&pagina=1226&itens=2"
+  },
+  "votacoes": {
+    "endpoint": "https://dadosabertos.camara.leg.br/api/v2/votacoes?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=id&itens=4",
+    "keys": [
+      "aprovacao",
+      "data",
+      "dataHoraRegistro",
+      "descricao",
+      "id",
+      "proposicaoObjeto",
+      "siglaOrgao",
+      "uri",
+      "uriEvento",
+      "uriOrgao",
+      "uriProposicaoObjeto"
+    ],
+    "sample": [
+      {
+        "id": "946579-26",
+        "data": "2026-11-17",
+        "uriProposicaoObjeto": null
+      },
+      {
+        "id": "946579-25",
+        "data": "2026-11-17",
+        "uriProposicaoObjeto": null
+      },
+      {
+        "id": "946429-76",
+        "data": "2026-11-17",
+        "uriProposicaoObjeto": null
+      },
+      {
+        "id": "946429-75",
+        "data": "2026-11-17",
+        "uriProposicaoObjeto": null
+      }
+    ],
+    "next": "https://dadosabertos.camara.leg.br/api/v2/votacoes?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=id&pagina=2&itens=4",
+    "last": "https://dadosabertos.camara.leg.br/api/v2/votacoes?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=id&pagina=53&itens=4"
+  },
+  "despesas": {
+    "endpoint": "https://dadosabertos.camara.leg.br/api/v2/deputados/62881/despesas?ano=2026&mes=11&itens=4",
+    "keys": [
+      "ano",
+      "cnpjCpfFornecedor",
+      "codDocumento",
+      "codLote",
+      "codTipoDocumento",
+      "dataDocumento",
+      "mes",
+      "nomeFornecedor",
+      "numDocumento",
+      "numRessarcimento",
+      "parcela",
+      "tipoDespesa",
+      "tipoDocumento",
+      "urlDocumento",
+      "valorDocumento",
+      "valorGlosa",
+      "valorLiquido"
+    ],
+    "sample": [
+      {
+        "ano": 2026,
+        "mes": 11,
+        "codDocumento": "8176302",
+        "dataDocumento": "2026-11-05T00:00:00",
+        "numRessarcimento": "",
+        "codLote": 2276087,
+        "parcela": 0
+      },
+      {
+        "ano": 2026,
+        "mes": 11,
+        "codDocumento": "8176305",
+        "dataDocumento": "2026-11-07T00:00:00",
+        "numRessarcimento": "",
+        "codLote": 2276087,
+        "parcela": 0
+      },
+      {
+        "ano": 2026,
+        "mes": 11,
+        "codDocumento": "8176482",
+        "dataDocumento": "2026-11-03T00:00:00",
+        "numRessarcimento": "",
+        "codLote": 2276226,
+        "parcela": 0
+      },
+      {
+        "ano": 2026,
+        "mes": 11,
+        "codDocumento": "8178210",
+        "dataDocumento": "2026-11-13T00:00:00",
+        "numRessarcimento": "",
+        "codLote": 2277418,
+        "parcela": 0
+      }
+    ],
+    "next": "https://dadosabertos.camara.leg.br/api/v2/deputados/62881/despesas?ano=2026&mes=11&pagina=2&itens=4",
+    "last": "https://dadosabertos.camara.leg.br/api/v2/deputados/62881/despesas?ano=2026&mes=11&pagina=1&itens=4"
+  },
+  "deputados_pagina_2": {
+    "endpoint": "https://dadosabertos.camara.leg.br/api/v2/deputados?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=id&pagina=2&itens=2",
+    "keys": [
+      "email",
+      "id",
+      "idLegislatura",
+      "nome",
+      "siglaPartido",
+      "siglaUf",
+      "uri",
+      "uriPartido",
+      "urlFoto"
+    ],
+    "sample": [
+      {
+        "id": 66828,
+        "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/38009"
+      },
+      {
+        "id": 69871,
+        "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36851"
+      }
+    ],
+    "next": "https://dadosabertos.camara.leg.br/api/v2/deputados?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=id&pagina=3&itens=2",
+    "last": "https://dadosabertos.camara.leg.br/api/v2/deputados?dataInicio=2026-11-12&dataFim=2026-11-18&ordenarPor=id&pagina=257&itens=2"
+  },
+  "proposicoes_pagina_2": {
+    "endpoint": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-11-12&dataApresentacaoFim=2026-11-18&ordenarPor=id&pagina=2&itens=2",
+    "keys": [
+      "ano",
+      "codTipo",
+      "dataApresentacao",
+      "ementa",
+      "id",
+      "numero",
+      "siglaTipo",
+      "uri"
+    ],
+    "sample": [
+      {
+        "id": 2653053,
+        "ano": 2026,
+        "dataApresentacao": "2026-11-12T09:07"
+      },
+      {
+        "id": 2653054,
+        "ano": 0,
+        "dataApresentacao": "2026-11-12T09:03"
+      }
+    ],
+    "next": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-11-12&dataApresentacaoFim=2026-11-18&ordenarPor=id&pagina=3&itens=2",
+    "last": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-11-12&dataApresentacaoFim=2026-11-18&ordenarPor=id&pagina=1226&itens=2"
+  }
+}

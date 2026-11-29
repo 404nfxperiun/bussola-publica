@@ -1,0 +1,67 @@
+{
+  "name": "Bússola Pública | Teste inicial da API da Câmara",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "02198bab-30e5-4b7f-902f-dd047bcc5cf1",
+      "name": "Executar teste",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataApresentacaoInicio",
+              "value": "2026-11-12"
+            },
+            {
+              "name": "dataApresentacaoFim",
+              "value": "2026-11-18"
+            },
+            {
+              "name": "itens",
+              "value": "2"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 35000
+        }
+      },
+      "id": "e9a46313-4494-4aa8-8529-d37eb5800e45",
+      "name": "Consultar proposições",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Executar teste": {
+      "main": [
+        [
+          {
+            "node": "Consultar proposições",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

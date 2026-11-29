@@ -1,0 +1,33 @@
+{
+  "inicio": "2026-11-12",
+  "fim": "2026-11-18",
+  "dias": 7,
+  "deputados_consultados": 514,
+  "datasets": {
+    "deputados": {
+      "partitions": 1,
+      "pages": 6,
+      "records": 514
+    },
+    "partidos": {
+      "partitions": 1,
+      "pages": 1,
+      "records": 21
+    },
+    "proposicoes": {
+      "partitions": 1,
+      "pages": 25,
+      "records": 2451
+    },
+    "votacoes": {
+      "partitions": 1,
+      "pages": 3,
+      "records": 210
+    },
+    "despesas": {
+      "partitions": 514,
+      "pages": 514,
+      "records": 3615
+    }
+  }
+}

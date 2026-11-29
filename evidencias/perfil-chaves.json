@@ -1,0 +1,43 @@
+{
+  "primary_keys": {
+    "deputados": {
+      "distinct_ids": 514,
+      "null_ids": 0,
+      "repeated_ids": 0
+    },
+    "partidos": {
+      "distinct_ids": 21,
+      "null_ids": 0,
+      "repeated_ids": 0
+    },
+    "proposicoes": {
+      "distinct_ids": 2451,
+      "null_ids": 0,
+      "repeated_ids": 0
+    },
+    "votacoes": {
+      "distinct_ids": 210,
+      "null_ids": 0,
+      "repeated_ids": 0
+    }
+  },
+  "deputados_partidos": {
+    "matched": 514,
+    "without_uri_id": 0,
+    "missing_party_ids": []
+  },
+  "votacoes_proposicoes": {
+    "matched_in_window": 59,
+    "without_uri_id": 113,
+    "missing_in_window": 38
+  },
+  "despesas": {
+    "rows_in_month": 3615,
+    "document_dates_in_pilot": 1004,
+    "missing_document_date": 0,
+    "duplicate_deputy_document_key": 0,
+    "duplicate_deputy_document_batch_installment_key": 0,
+    "missing_document_number": 1,
+    "unique_deputies_with_expenses": 409
+  }
+}

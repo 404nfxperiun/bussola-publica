@@ -1,0 +1,58 @@
+# Bússola Pública
+
+O Bússola Pública organiza dados abertos da Câmara dos Deputados para consultar proposições, votações e despesas e relacioná-las aos cadastros de deputados e partidos quando há vínculo disponível. A Etapa 1 explorou os endpoints e as chaves de relacionamento. A Etapa 2 salvou o JSON bruto localmente, incluindo o piloto de **12 a 18 de novembro de 2026**.
+
+## Etapa 3 no Supabase
+
+O banco PostgreSQL recebeu **30 dias de dados**, de **20 de outubro a 18 de novembro de 2026**, em três camadas. A Bronze guarda 1.116 páginas de JSON e o relatório de qualidade. A Prata contém 21 partidos, 516 deputados, 6.199 proposições, 1.389 votações e 7.199 despesas validadas. A Ouro apresenta os indicadores dos 30 dias, com zeros nos dias sem registros.
+
+- [Consultar os indicadores no Supabase em modo leitura](https://tbgrjdacfuoyocllkile.supabase.co/functions/v1/bussola-leitura) — link público em JSON com dados agregados.
+- [Guia da Etapa 3 e comandos para o VS Code](ETAPA_3_MEDALHAO.md)
+- [Modelo das tabelas, colunas e relacionamentos](MODELO_TABELAS.md)
+- [Relatório da carga com aceites e rejeições](evidencias/carga-etapa3-30d.json)
+
+## Onde encontrar
+
+| Item | Arquivo ou pasta |
+|---|---|
+| Exploração e chaves candidatas | [Exploração da API](EXPLORACAO_API.md) |
+| Chamadas de amostra | [explorar.py](explorar.py) e [resumo das respostas](evidencias/exploracao-consultas.json) |
+| Extração com paginação | [extrair.py](extrair.py) |
+| Resultado verificado e análise das chaves | [Resumo do piloto](evidencias/piloto-verificado.json) e [Perfil de chaves](evidencias/perfil-chaves.json) |
+| Casos de erro e retomada | [test_extrair.py](test_extrair.py) e [execução dos testes](evidencias/testes-extrator.txt) |
+| Primeiro fluxo manual | [Workflow inicial n8n](workflows/01-teste-api-camara.json) |
+
+## Prévia do resultado
+
+A imagem mostra uma amostra das cinco fontes da Câmara no piloto de sete dias. As despesas aparecem como vieram na resposta mensal. O recorte por data do documento é aplicado na transformação.
+
+![Prévia das cinco extrações da Câmara](evidencias/previa-extracoes-python.png)
+
+[Ver o roteiro visual das etapas 1 e 2](ROTEIRO_APRESENTACAO_ETAPAS_1_2.md)
+
+## Reproduzir em Python
+
+Execute os comandos na pasta do código. Crie um ambiente virtual caso ainda não exista.
+
+    python -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe explorar.py
+    .\.venv\Scripts\python.exe extrair.py --inicio 2026-11-12 --fim 2026-11-18
+    .\.venv\Scripts\python.exe extrair.py --inicio 2026-11-12 --fim 2026-11-18 --verificar
+    .\.venv\Scripts\python.exe -m unittest -v
+
+Para reproduzir o lote de 30 dias, execute a extração e depois a validação local:
+
+    .\.venv\Scripts\python.exe extrair.py --inicio 2026-10-20 --fim 2026-11-18
+    .\.venv\Scripts\python.exe transformar_carregar.py --lote .\dados\2026-10-20_a_2026-11-18
+
+Para repetir a carga no PostgreSQL, siga as instruções de conexão no guia da Etapa 3.
+
+O lote piloto está em dados/2026-11-12_a_2026-11-18. O manifesto-geral.json lista todas as partições confirmadas. Cada partição tem seu manifesto, com a ordem das páginas, o número de registros e o SHA-256 de cada arquivo. O JSON de cada página preserva o corpo recebido da API. O modo de verificação relê os arquivos e confere o manifesto sem chamar a Câmara.
+
+Em caso de interrupção, rode o mesmo comando. As partições completas são reutilizadas, e a partição incompleta é lida novamente desde a primeira página. As tentativas incompletas permanecem em disco para inspeção. Para ler um lote, use apenas as páginas listadas nos manifestos confirmados.
+
+Para despesas, o endpoint recebe ano e mês. O JSON reúne as respostas mensais dos deputados consultados. A transformação aplica o intervalo do lote pela data do documento. A pasta dados/ está no .gitignore, junto com o ambiente local e arquivos de segredos.
+
+O JSON do n8n é um primeiro fluxo manual que consulta uma página pequena de proposições da Câmara. Ele prepara o ponto de partida para a automação diária da etapa 5. A coleta completa deste piloto foi executada pelo script Python.
+

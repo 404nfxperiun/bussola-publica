@@ -1,0 +1,106 @@
+{
+  "deputados": {
+    "rota": "/deputados",
+    "filtros": {
+      "dataInicio": "2026-11-12",
+      "dataFim": "2026-11-18",
+      "itens": 2,
+      "ordem": "ASC",
+      "ordenarPor": "id"
+    },
+    "paginas_verificadas": [
+      {
+        "pagina": 1,
+        "registros": 2
+      },
+      {
+        "pagina": 2,
+        "registros": 2
+      }
+    ]
+  },
+  "partidos": {
+    "rota": "/partidos",
+    "filtros": {
+      "dataInicio": "2026-11-12",
+      "dataFim": "2026-11-18",
+      "itens": 2,
+      "ordem": "ASC",
+      "ordenarPor": "sigla"
+    },
+    "paginas_verificadas": [
+      {
+        "pagina": 1,
+        "registros": 2
+      },
+      {
+        "pagina": 2,
+        "registros": 2
+      }
+    ]
+  },
+  "proposicoes": {
+    "rota": "/proposicoes",
+    "filtros": {
+      "dataApresentacaoInicio": "2026-11-12",
+      "dataApresentacaoFim": "2026-11-18",
+      "itens": 2,
+      "ordem": "ASC",
+      "ordenarPor": "id"
+    },
+    "paginas_verificadas": [
+      {
+        "pagina": 1,
+        "registros": 2
+      },
+      {
+        "pagina": 2,
+        "registros": 2
+      }
+    ]
+  },
+  "votacoes": {
+    "rota": "/votacoes",
+    "filtros": {
+      "dataInicio": "2026-11-12",
+      "dataFim": "2026-11-18",
+      "itens": 2,
+      "ordem": "ASC",
+      "ordenarPor": "id"
+    },
+    "paginas_verificadas": [
+      {
+        "pagina": 1,
+        "registros": 2
+      },
+      {
+        "pagina": 2,
+        "registros": 2
+      }
+    ]
+  },
+  "despesas": {
+    "rota": "/deputados/62881/despesas",
+    "filtros": {
+      "ano": 2026,
+      "mes": 11,
+      "itens": 2,
+      "ordem": "ASC",
+      "ordenarPor": "codDocumento"
+    },
+    "paginas_verificadas": [
+      {
+        "pagina": 1,
+        "registros": 2
+      },
+      {
+        "pagina": 2,
+        "registros": 2
+      }
+    ]
+  },
+  "amostra_workflow": {
+    "registros": 2,
+    "modo": "requisição HTTP reproduzida em Python"
+  }
+}
