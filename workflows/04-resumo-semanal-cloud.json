@@ -7,7 +7,7 @@
           "interval": [
             {
               "field": "cronExpression",
-              "expression": "0 8 * * 1"
+              "expression": "0 8 1-15 12 *"
             }
           ]
         }
@@ -53,7 +53,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const dados = $input.first().json;\nif (dados.dias !== 30 || !Array.isArray(dados.indicadores) || dados.indicadores.length !== 30) {\n  throw new Error('A consulta do Supabase precisa retornar os 30 dias publicados.');\n}\nconst fim = Date.parse(dados.fim + 'T00:00:00Z');\nif (!Number.isFinite(fim)) throw new Error('Data final do Supabase inválida.');\nconst porDia = new Map(dados.indicadores.map(linha => [linha.dia, linha]));\nconst semana = Array.from({length: 7}, (_, i) => new Date(fim - (6 - i) * 86400000).toISOString().slice(0,10));\nconst totais = {proposicoes: 0, votacoes: 0, despesas: 0};\nfor (const dia of semana) {\n  const linha = porDia.get(dia);\n  if (!linha) throw new Error('Falta o indicador de ' + dia + '.');\n  for (const campo of Object.keys(totais)) {\n    if (!Number.isSafeInteger(linha[campo]) || linha[campo] < 0) throw new Error('Indicador inválido: ' + campo);\n    totais[campo] += linha[campo];\n  }\n}\nreturn [{json:{inicio:semana[0],fim:dados.fim,...totais,consulta:'https://tbgrjdacfuoyocllkile.supabase.co/functions/v1/bussola-leitura'}}];"
+        "jsCode": "// Limita os disparos automáticos ao período da apresentação.\nconst fimAgendamento = '2026-12-15';\nif ($execution.mode === 'production' && $now.setZone('America/Sao_Paulo').toISODate() > fimAgendamento) {\n  return [];\n}\n\nconst dados = $input.first().json;\nif (dados.dias !== 30 || !Array.isArray(dados.indicadores) || dados.indicadores.length !== 30) {\n  throw new Error('A consulta do Supabase precisa retornar os 30 dias publicados.');\n}\nconst fim = Date.parse(dados.fim + 'T00:00:00Z');\nif (!Number.isFinite(fim)) throw new Error('Data final do Supabase inválida.');\nconst porDia = new Map(dados.indicadores.map(linha => [linha.dia, linha]));\nconst semana = Array.from({length: 7}, (_, i) => new Date(fim - (6 - i) * 86400000).toISOString().slice(0,10));\nconst totais = {proposicoes: 0, votacoes: 0, despesas: 0};\nfor (const dia of semana) {\n  const linha = porDia.get(dia);\n  if (!linha) throw new Error('Falta o indicador de ' + dia + '.');\n  for (const campo of Object.keys(totais)) {\n    if (!Number.isSafeInteger(linha[campo]) || linha[campo] < 0) throw new Error('Indicador inválido: ' + campo);\n    totais[campo] += linha[campo];\n  }\n}\nreturn [{json:{inicio:semana[0],fim:dados.fim,...totais,consulta:'https://tbgrjdacfuoyocllkile.supabase.co/functions/v1/bussola-leitura'}}];"
       },
       "id": "00a411d6-3775-4262-bb0d-3f0e0c36c429",
       "name": "Gerar resumo de sete dias",

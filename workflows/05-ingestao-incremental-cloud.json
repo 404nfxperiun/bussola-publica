@@ -1,0 +1,130 @@
+{
+  "name": "Bússola Pública | Ingestão diária da Câmara",
+  "nodes": [
+    {
+      "id": "b05fa4fb-8911-44fb-a992-ac9ff420f001",
+      "name": "Diariamente às 06h até 15/12",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 1-15 12 *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b05fa4fb-8911-44fb-a992-ac9ff420f002",
+      "name": "Disparo manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b05fa4fb-8911-44fb-a992-ac9ff420f003",
+      "name": "Verificar prazo da ingestão",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        80
+      ],
+      "parameters": {
+        "jsCode": "// Restringe a carga ao prazo do projeto, inclusive em disparos manuais.\nconst fimAgendamento = '2026-12-15';\nif ($now.setZone('America/Sao_Paulo').toISODate() > fimAgendamento) {\n  return [];\n}\nreturn [{ json: { execucao_n8n: String($execution.id) } }];"
+      }
+    },
+    {
+      "id": "b05fa4fb-8911-44fb-a992-ac9ff420f004",
+      "name": "Disparar pipeline no GitHub",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        80
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.github.com/repos/404nfxperiun/bussola-publica/actions/workflows/ingerir-camara.yml/dispatches",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2026-03-10"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { ref: 'main', inputs: { execucao_n8n: $json.execucao_n8n } } }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          },
+          "timeout": 30000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Diariamente às 06h até 15/12": {
+      "main": [
+        [
+          {
+            "node": "Verificar prazo da ingestão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Disparo manual": {
+      "main": [
+        [
+          {
+            "node": "Verificar prazo da ingestão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar prazo da ingestão": {
+      "main": [
+        [
+          {
+            "node": "Disparar pipeline no GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  },
+  "pinData": {}
+}
