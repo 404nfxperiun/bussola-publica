@@ -35,19 +35,20 @@ flowchart LR
     E --> H["OpenAI · vetor por ementa"]
     H --> I["pgvector · tema por cosseno"]
     I --> J["Relatório de temas e revisão"]
-    N["n8n · 06h"] --> B
-    G --> M["n8n · resumo semanal por e-mail"]
+    N["n8n Cloud · 06h"] --> R["GitHub Actions · Python"]
+    R --> B
+    G --> M["n8n Cloud · resumo diário por e-mail às 08h"]
 ```
 
 - **Rastreabilidade.** O JSON e os manifestos preservam a resposta original e permitem repetir a transformação sem buscar novamente as páginas confirmadas.
 - **Modelagem.** A Prata mantém as chaves entre partidos, deputados, despesas, proposições e votações. O diagrama e as consultas usam esse modelo. [Colunas e relacionamentos](MODELO_TABELAS.md)
 - **IA aplicada.** Usamos embeddings para comparar ementas com dez temas, que podem ser usados como filtro. O piloto mediu consumo e sinalizou rótulos procedimentais para revisão.
 - **Entradas da IA.** A API de embeddings recebe a ementa completa ou o nome do tema seguido de ponto e da descrição do tema, por exemplo `Saúde. SUS, hospitais, medicamentos, vacinação, vigilância sanitária, saúde mental, assistência e prevenção de doenças.` O Caminho A usa esses textos como entrada e a escolha do tema é feita por similaridade de cosseno no pgvector. [Catálogo completo](temas.json)
-- **Automação.** O n8n aciona a carga incremental às 06h, no horário de Brasília. O resumo semanal por Gmail usa um fluxo separado e requer OAuth2 no n8n. [Instalação e execução](ETAPA_5_N8N.md)
+- **Automação.** O n8n Cloud aciona o GitHub Actions para a carga incremental às 06h e envia o resumo por Gmail às 08h, no horário de Brasília. Os agendamentos vão até 15/12/2026, inclusive. [Instalação e execução](ETAPA_5_N8N.md)
 
 ## Execução validada no n8n
 
-O fluxo incremental publicou 19/11/2026 no Supabase. A janela pública avançou mantendo 30 dias consecutivos. [Workflow diário](workflows/02-ingestao-incremental.json) · [Guia e evidência da Etapa 5](ETAPA_5_N8N.md#teste-de-ponta-a-ponta)
+O teste inicial da ingestão local publicou o dia 19/11/2026 no Supabase. A janela pública avançou mantendo 30 dias consecutivos. [Evidência do teste local](ETAPA_5_N8N.md#teste-de-ponta-a-ponta)
 
 ![n8n mostrando a execução bem-sucedida do fluxo incremental](evidencias/n8n-execucao-sucesso.png)
 
@@ -56,7 +57,8 @@ O fluxo incremental publicou 19/11/2026 no Supabase. A janela pública avançou 
 O [Resumo semanal no n8n Cloud](https://nf404-xperiun.app.n8n.cloud/workflow/xyIx1sAlWv5NEiPp) está publicado para **envio diário às 08h, de 30/11 a 15/12/2026**, no horário de Brasília. Ele consulta a janela pública de 30 dias do Supabase e soma os sete dias mais recentes publicados. O resumo chega em HTML à caixa 404NotFound, com o período analisado, as contagens de proposições, votações e despesas e um link para a consulta pública. A conta 404NotFound também é o remetente.
 
 - [JSON exportado do resumo Cloud](workflows/04-resumo-semanal-cloud.json)
-- [Teste manual com envio pelo Gmail](https://nf404-xperiun.app.n8n.cloud/workflow/xyIx1sAlWv5NEiPp/executions/2)
+- [Envio automático pelo Gmail em 30/11](https://nf404-xperiun.app.n8n.cloud/workflow/xyIx1sAlWv5NEiPp/executions/4)
+- [Workflow de ingestão Cloud](https://nf404-xperiun.app.n8n.cloud/workflow/wxN0a6cJh9kFbgZQ) · [Disparo de teste no n8n](https://nf404-xperiun.app.n8n.cloud/workflow/wxN0a6cJh9kFbgZQ/executions/5) · [Execução da carga no GitHub Actions](https://github.com/404nfxperiun/bussola-publica/actions/runs/46439425681)
 - [Funcionamento, limites e instruções](ETAPA_5_N8N.md#resumo-semanal-no-n8n-cloud)
 
 ## Onde encontrar
