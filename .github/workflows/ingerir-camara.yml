@@ -1,0 +1,82 @@
+name: Ingestão da Câmara acionada pelo n8n
+run-name: Ingestão da Câmara | ${{ inputs.execucao_n8n }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      execucao_n8n:
+        description: ID da execução no n8n
+        type: string
+        required: true
+      somente_validar:
+        description: Testar a conexão sem gravar dados
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bussola-ingestao
+  cancel-in-progress: false
+
+jobs:
+  ingestao:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Conferir prazo em Brasília
+        id: prazo
+        run: |
+          hoje=$(TZ=America/Sao_Paulo date +%F)
+          if [[ "$hoje" > "2026-12-15" && "$SOMENTE_VALIDAR" != "true" ]]; then
+            echo "permitido=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "permitido=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          SOMENTE_VALIDAR: ${{ inputs.somente_validar }}
+      - uses: actions/checkout@v6
+        if: steps.prazo.outputs.permitido == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        if: steps.prazo.outputs.permitido == 'true'
+        with:
+          python-version: '3.14'
+          cache: pip
+      - name: Instalar dependências
+        if: steps.prazo.outputs.permitido == 'true'
+        run: python -m pip install -r requirements.txt
+      - name: Validar conexão ou publicar dados
+        if: steps.prazo.outputs.permitido == 'true'
+        env:
+          BUSSOLA_N8N_DATABASE_URL: ${{ secrets.BUSSOLA_N8N_DATABASE_URL }}
+          BUSSOLA_SUPABASE_CA: ${{ secrets.BUSSOLA_SUPABASE_CA }}
+          SOMENTE_VALIDAR: ${{ inputs.somente_validar }}
+        run: |
+          : "${BUSSOLA_N8N_DATABASE_URL:?Configure o segredo BUSSOLA_N8N_DATABASE_URL}"
+          : "${BUSSOLA_SUPABASE_CA:?Configure o segredo BUSSOLA_SUPABASE_CA}"
+          cert="$RUNNER_TEMP/bussola-supabase-ca.crt"
+          printf '%s\n' "$BUSSOLA_SUPABASE_CA" > "$cert"
+          export PGSSLROOTCERT="$cert"
+          export PGSSLMODE=verify-full
+          if [[ "$SOMENTE_VALIDAR" == "true" ]]; then
+            python - <<'PY'
+          import os
+          from contextlib import closing
+
+          import psycopg2
+
+          try:
+              with closing(psycopg2.connect(os.environ["BUSSOLA_N8N_DATABASE_URL"], connect_timeout=15)) as conn:
+                  with conn.cursor() as cur:
+                      cur.execute("SELECT max(fim) FROM ouro.cargas_publicadas")
+                      print("Conexão TLS confirmada. Último dia carregado:", cur.fetchone()[0])
+          except psycopg2.Error:
+              raise SystemExit("Falha na conexão ou na leitura da janela publicada.") from None
+          PY
+          else
+            python -B executar_incremental.py
+          fi
