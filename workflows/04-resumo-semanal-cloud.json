@@ -8,12 +8,16 @@
             {
               "field": "cronExpression",
               "expression": "0 8 1-15 12 *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 8 30 11 *"
             }
           ]
         }
       },
       "id": "4315a0a5-3e31-4e84-a4f0-0117efc13be1",
-      "name": "Segunda às 08h",
+      "name": "Diariamente às 08h até 15/12",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
@@ -89,7 +93,7 @@
     }
   ],
   "connections": {
-    "Segunda às 08h": {
+    "Diariamente às 08h até 15/12": {
       "main": [
         [
           {
