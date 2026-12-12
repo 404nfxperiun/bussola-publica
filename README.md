@@ -21,6 +21,7 @@ A camada de IA usa embeddings das ementas e dos dez temas para classificar propo
 - [Relatório de cobertura e filtro por Tecnologia](sql/consultar_temas.sql)
 - [Piloto real de 10 proposições e custo medido](ETAPA_4_IA.md#resultado-do-piloto-real)
 - [Revisão da qualidade temática e triagem](evidencias/revisao-qualidade-temas.md)
+- [Fechamento da Etapa 4 e cobertura de 100% no recorte de 20/10 a 04/12](evidencias/ampliacao-etapa4.json)
 
 ## Como as etapas se conectam
 

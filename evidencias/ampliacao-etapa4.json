@@ -1,0 +1,32 @@
+{
+  "verificado_em": "2026-12-12",
+  "modelo": "text-embedding-3-small",
+  "recorte": {
+    "inicio": "2026-10-20",
+    "fim": "2026-12-04",
+    "total": 9773,
+    "ementas_elegiveis": 9668,
+    "classificadas": 9668,
+    "sem_ementa": 105,
+    "pendentes": 0,
+    "temas": 10,
+    "revisao_editorial": 3431,
+    "tema_tecnologia": 501,
+    "tecnologia_sem_sinal": 284
+  },
+  "ampliacao": {
+    "novas_classificacoes": 9658,
+    "tokens_entrada": 450211,
+    "custo_referencia_usd": "0.00900422",
+    "registros_por_lote_maximo": 100
+  },
+  "base_em_2026_12_12": {
+    "janela_publica_inicio": "2026-11-12",
+    "janela_publica_fim": "2026-12-11",
+    "janela_publica_dias": 30,
+    "ementas_elegiveis": 11797,
+    "classificadas": 9668,
+    "novas_pendentes": 2129,
+    "sem_ementa": 112
+  }
+}

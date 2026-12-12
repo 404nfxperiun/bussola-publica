@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import closing
+from datetime import date
 from decimal import Decimal
 from hashlib import sha256
 import json
@@ -35,9 +36,15 @@ def opcoes(argumentos=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lote", action="store_true", help="classifica pendentes após registrar o piloto")
     parser.add_argument("--limite", type=int, help="quantidade explícita do lote, de 1 a 100")
+    parser.add_argument("--inicio", type=date.fromisoformat, help="início do recorte do lote (AAAA-MM-DD)")
+    parser.add_argument("--fim", type=date.fromisoformat, help="fim do recorte do lote (AAAA-MM-DD)")
     args = parser.parse_args(argumentos)
     if args.lote != (args.limite is not None) or (args.lote and not 1 <= args.limite <= 100):
         parser.error("use o piloto padrão ou informe --lote --limite com um número de 1 a 100")
+    if args.inicio is not None or args.fim is not None:
+        if not args.lote or args.inicio is None or args.fim is None or args.inicio > args.fim:
+            parser.error("informe --inicio e --fim válidos e em ordem, somente no modo lote")
+    args.periodo = (args.inicio.isoformat(), args.fim.isoformat()) if args.inicio else (INICIO, FIM)
     return args
 
 
@@ -133,7 +140,7 @@ def executar(conn, args, temas, versao):
         cur.execute("""
             select count(*) from prata.proposicoes
             where data_apresentacao between %s and %s and ementa ~ '[^[:space:]]'
-        """, (INICIO, FIM))
+        """, args.periodo)
         elegiveis = cur.fetchone()[0]
 
         if piloto and not args.lote:
@@ -147,14 +154,14 @@ def executar(conn, args, temas, versao):
         if args.lote and not piloto:
             raise RuntimeError("Registre o piloto de dez ementas antes de executar um lote maior.")
         if args.lote:
-            cur.execute(PENDENTES_SQL, (INICIO, FIM, versao, args.limite))
+            cur.execute(PENDENTES_SQL, (*args.periodo, versao, args.limite))
         else:
             cur.execute(AMOSTRA_SQL, (INICIO, FIM))
         pendentes = cur.fetchall()
         if not args.lote and len(pendentes) != 10:
             raise RuntimeError("O recorte precisa fornecer dez ementas para medir o piloto.")
         if not pendentes:
-            return relatorio("lote", [], 0, 0, elegiveis, versao)
+            return relatorio("lote", [], 0, 0, elegiveis, versao, args.periodo)
 
         cur.execute("select codigo from prata.temas_embedding where catalogo = %s", (versao,))
         codigos = {linha[0] for linha in cur.fetchall()}
@@ -195,12 +202,12 @@ def executar(conn, args, temas, versao):
                 insert into prata.pilotos_tema (catalogo, proposicoes, tokens_temas, tokens_ementas)
                 values (%s, %s, %s, %s)
             """, (versao, [ident for ident, _ in pendentes], tokens_temas, tokens_ementas))
-    return relatorio("lote" if args.lote else "piloto", linhas, tokens_temas, tokens_ementas, elegiveis, versao)
+    return relatorio("lote" if args.lote else "piloto", linhas, tokens_temas, tokens_ementas, elegiveis, versao, args.periodo)
 
 
-def relatorio(modo, linhas, tokens_temas, tokens_ementas, elegiveis, versao):
+def relatorio(modo, linhas, tokens_temas, tokens_ementas, elegiveis, versao, periodo=(INICIO, FIM)):
     saida = {
-        "modo": modo, "modelo": MODELO, "catalogo": versao, "inicio": INICIO, "fim": FIM,
+        "modo": modo, "modelo": MODELO, "catalogo": versao, "inicio": periodo[0], "fim": periodo[1],
         "ementas_elegiveis": elegiveis, "tokens_temas": tokens_temas, "tokens_ementas": tokens_ementas,
         "custo_referencia_usd": custo_usd(tokens_temas + tokens_ementas),
         "classificacoes": [{"id": ident, "tema": codigo, "similaridade": nota}

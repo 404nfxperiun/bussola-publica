@@ -1,7 +1,7 @@
--- 1. Cobertura e distribuição temática no recorte da Etapa 3.
+-- 1. Cobertura e distribuição temática na janela de 30 dias publicada.
 select situacao, tema_catalogo, tema, sum(quantidade) as proposicoes
 from ouro.proposicoes_por_tema
-where dia between date '2026-10-20' and date '2026-11-18'
+where dia in (select dia from public.bussola_leitura)
 group by situacao, tema_catalogo, tema
 order by situacao, proposicoes desc, tema, tema_catalogo;
 
@@ -10,7 +10,7 @@ select id, tipo, ementa, tema, motivo_revisao,
        round(similaridade_tema::numeric, 4) as similaridade
 from ouro.qualidade_temas
 where situacao_qualidade = 'revisar'
-  and data_apresentacao between date '2026-10-20' and date '2026-11-18'
+  and data_apresentacao in (select dia from public.bussola_leitura)
 order by data_apresentacao desc, id
 limit 30;
 
@@ -20,6 +20,6 @@ select id, tipo, numero, ano, data_apresentacao, ementa, uri,
 from ouro.qualidade_temas
 where tema_codigo = 'tecnologia'
   and situacao_qualidade = 'sem_sinal'
-  and data_apresentacao between date '2026-10-20' and date '2026-11-18'
+  and data_apresentacao in (select dia from public.bussola_leitura)
 order by data_apresentacao desc, id
 limit 30;

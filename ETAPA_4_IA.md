@@ -30,6 +30,10 @@ O preço de referência na modalidade padrão é **US$ 0,02 por milhão de token
 
     .\.venv\Scripts\python.exe classificar_temas.py --lote --limite 100
 
+Para classificar um período além do piloto, informe as duas datas. Cada lote continua limitado a cem ementas. A consulta de pendentes pula as proposições já classificadas com o catálogo vigente.
+
+    .\.venv\Scripts\python.exe classificar_temas.py --lote --limite 100 --inicio 2026-10-20 --fim 2026-12-04
+
 Os testes locais usam respostas simuladas para verificar os índices dos vetores, os tokens e o limite de execução. No Supabase, [verificar_etapa4.sql](sql/verificar_etapa4.sql) usa vetores sintéticos em uma transação revertida para comprovar a escolha por cosseno e a invalidação do tema quando a ementa muda. A medição de custo exige uma chamada real da OpenAI.
 
 ## Resultado do piloto real
@@ -50,3 +54,13 @@ A consulta da Ouro mostrou as dez classificações, **6.132 pendentes** e **57 s
 [Resultado do piloto com IDs, temas e similaridades](evidencias/piloto-etapa4.json) · [Consulta do relatório](sql/consultar_temas.sql)
 
 [Revisão das dez ementas e efeito da triagem](evidencias/revisao-qualidade-temas.md)
+
+## Fechamento do recorte da Etapa 4
+
+A ampliação classificou 9.658 ementas adicionais de 20/10 a 04/12/2026. A API informou 450.211 tokens de entrada, com custo de referência de US$ 0,00900422. Os dez vetores do catálogo foram reaproveitados.
+
+A conferência de 12/12 confirmou 9.668 de 9.668 ementas elegíveis classificadas no recorte. Havia 105 proposições sem ementa. A triagem sinalizou 3.431 classificações para revisão editorial. Das 501 proposições rotuladas como Tecnologia, 284 passaram pelas regras de triagem sem sinalização. Isso registra a cobertura e o resultado da triagem, sem estimar a precisão dos rótulos.
+
+A ingestão diária continuou após o fechamento do recorte. Em 12/12, havia 2.129 ementas novas pendentes de classificação na Prata. O roteiro de lotes continua disponível para esses dados.
+
+[Evidência da ampliação e da conferência no Supabase](evidencias/ampliacao-etapa4.json)
