@@ -2,6 +2,12 @@
 
 O Bússola Pública organiza dados abertos da Câmara dos Deputados para consultar proposições, votações e despesas e relacioná-las aos cadastros de deputados e partidos quando há vínculo disponível. A Etapa 1 explorou os endpoints e as chaves de relacionamento. A Etapa 2 salvou o JSON bruto localmente, incluindo o piloto de **12 a 18 de novembro de 2026**.
 
+## Entrega do desafio
+
+- [Materiais da entrega e apresentação executiva](https://404nfxperiun.github.io/bussola-publica/)
+- [Relatório público de 30 dias](https://404nfxperiun.github.io/bussola-publica/relatorio.html)
+- [Pitch animado](https://404nfxperiun.github.io/bussola-publica/apresentacao.html) e [versão PDF de seis slides](https://404nfxperiun.github.io/bussola-publica/Bussola_Publica_Pitch.pdf)
+
 ## Etapa 3 no Supabase
 
 O banco PostgreSQL recebeu **30 dias de dados**, de **20 de outubro a 18 de novembro de 2026**, em três camadas. A Bronze guarda 1.116 páginas de JSON e o relatório de qualidade. A Prata contém 21 partidos, 516 deputados, 6.199 proposições, 1.389 votações e 7.199 despesas validadas. A Ouro apresenta os indicadores dos 30 dias, com zeros nos dias sem registros.

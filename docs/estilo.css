@@ -1,0 +1,29 @@
+
+:root{--ink:#16382e;--green:#1c4a3b;--paper:#f5efe3;--panel:#fbf7ef;--line:#cec4af;--muted:#4c6157;--brass:#825928}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+a{color:#1b5b48;text-underline-offset:.22em}a:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:4px}
+.wrap{width:min(1080px,calc(100% - 48px));margin-inline:auto}.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:17px 0;gap:14px;flex-wrap:wrap}
+.brand{text-decoration:none;color:var(--ink);font-weight:750}.top nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.05;letter-spacing:-.045em}
+h1{font-size:clamp(42px,7.9vw,88px)}h2{font-size:clamp(27px,4.4vw,48px)}.intro{padding-top:46px}.eyebrow{font-weight:750;text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;color:var(--brass);margin-bottom:10px}
+.lede{color:var(--muted);font-size:clamp(16px,2.1vw,21px);margin-top:14px;max-width:760px}.hero{display:block;width:100%;height:auto;border-radius:9px;margin-top:28px;background:#0b231f}
+.actions{display:flex;flex-wrap:wrap;gap:10px 17px;margin-top:23px}.primary,.secondary{display:inline-flex;min-height:42px;padding:7px 15px;align-items:center;border-radius:4px;text-decoration:none;font-weight:680}
+.primary{background:#194638;color:#fff6df}.secondary{border:1px solid #567668;background:transparent}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:30px 0 58px}
+.tile{padding:21px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}.tile strong{display:block;font-size:1.09rem}.tile p{font-size:.95rem;color:var(--muted);margin-top:5px}
+.foot{border-top:1px solid var(--line);padding:19px 0 30px;font-size:.86rem;color:var(--muted)}
+.period{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:17px;color:var(--muted)}
+.live{border:1px solid #a8baa8;padding:4px 10px;color:#234f3e;background:#e6ecdf;border-radius:4px;font-size:.84rem;font-weight:650}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.kpi{background:#133a2f;color:#f9edcf;padding:17px 20px;border-radius:6px}
+.kpi strong{display:block;font:normal clamp(34px,6vw,58px)/1.1 Georgia,serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.9rem;color:#e2dec8}.chart{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:19px 21px;margin:0 0 28px}
+.chart h2{font-size:30px}.switch{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 5px}
+.switch button{border-radius:4px;border:1px solid #879b8a;padding:5px 10px;background:transparent;color:#245241;font:600 .89rem "Segoe UI",Arial,sans-serif;cursor:pointer}
+.switch button[aria-pressed="true"]{background:#245442;color:var(--panel);border-color:#245442}
+.barplot{width:100%;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:clamp(2px,.53vw,7px);height:154px;align-items:end;border-bottom:1px solid #847d64;padding:8px 4px 0;margin-top:14px}
+.bar{width:100%;border-radius:2px 2px 0 0;min-height:0;background:#247354}.bar:nth-child(7n+1){background:#1a5c44}
+.axis{display:flex;justify-content:space-between;padding-top:6px;color:var(--muted);font-size:.82rem}
+details{margin-bottom:30px}summary{font-weight:700;color:#245442;cursor:pointer}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.91rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 5px;border-bottom:1px solid #d6cebb;text-align:right}th:first-child,td:first-child{text-align:left}caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--muted)}
+.notes{margin:18px 0 34px;color:var(--muted);font-size:.95rem}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}.top nav{gap:12px}.intro{padding-top:28px}.tiles{grid-template-columns:1fr}.kpis{gap:6px}.kpi{padding:10px 7px}.kpi span{font-size:.71rem}.chart{padding:12px}.chart h2{font-size:27px}.barplot{height:108px}th,td{padding:5px 2px}}
