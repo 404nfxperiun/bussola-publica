@@ -1,1 +1,101 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Relatório público de proposições, votações e despesas da Câmara dos Deputados."><title>Bússola Pública | Relatório legislativo</title><link rel="stylesheet" href="estilo.css"><script src="relatorio.js" defer></script></head><body><header class="top"><div class="wrap"><a class="brand" href="./">Bússola Pública</a><nav aria-label="Navegação"><a href="relatorio.html">Relatório</a><a href="https://github.com/404nfxperiun/bussola-publica">Repositório ↗</a></nav></div></header><main class="wrap"><section class="intro"><p class="eyebrow">Câmara dos Deputados</p><h1>Relatório legislativo</h1><p class="lede">Proposições, votações e registros de despesas na janela de 30 dias da entrega.</p><div class="period"><strong id="janela">Carregando período…</strong><span class="live">Recorte verificado em 12/12/2026</span></div></section><section class="kpis" aria-label="Totais da janela"><article class="kpi"><strong id="total-proposicoes">—</strong><span>Proposições</span></article><article class="kpi"><strong id="total-votacoes">—</strong><span>Votações</span></article><article class="kpi"><strong id="total-despesas">—</strong><span>Registros de despesas</span></article></section><p role="status" id="status"></p><figure class="chart"><figcaption><h2 id="titulo-grafico">Registros por data</h2></figcaption><div class="switch" aria-label="Indicador do gráfico"><button type="button" data-field="proposicoes" aria-pressed="true">Proposições</button><button type="button" data-field="votacoes" aria-pressed="false">Votações</button><button type="button" data-field="despesas" aria-pressed="false">Despesas</button></div><div class="barplot" id="barras" role="img" aria-labelledby="titulo-grafico"></div><div class="axis"><span id="primeiro-dia"></span><span id="maior-dia"></span><span id="ultimo-dia"></span></div></figure><details><summary>Ver tabela dos 30 dias</summary><table><caption>Contagem de registros por data</caption><thead><tr><th scope="col">Data</th><th scope="col">Proposições</th><th scope="col">Votações</th><th scope="col">Despesas</th></tr></thead><tbody id="linhas"></tbody></table></details><p class="notes">O relatório preserva o recorte usado na entrega. A <a href="https://tbgrjdacfuoyocllkile.supabase.co/functions/v1/bussola-leitura">consulta pública do Supabase ↗</a> disponibiliza a janela publicada mais recente.</p></main><footer class="foot"><div class="wrap">Grupo 404 Not Found</div></footer></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare proposições, votações e registros de despesas da Câmara em uma janela de 30 dias.">
+  <title>Relatório legislativo | Bússola Pública</title>
+  <link rel="stylesheet" href="relatorio.css?v=2">
+  <script src="relatorio.js?v=2" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Navegação principal">
+      <a href="./" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><path d="M18 0v5M18 31v5M0 18h5m26 0h5"/><path d="m25 9-4 12-11 6 5-12z"/><path d="m25 9-10 6 6 6z" fill="currentColor"/></svg>Bússola Pública</a>
+      <div class="links"><a href="./">Materiais da entrega</a><a href="apresentacao.html">Apresentação <span aria-hidden="true">↗</span></a></div>
+    </nav>
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Câmara dos Deputados</p>
+        <h1>Relatório legislativo</h1>
+        <p>Proposições, votações e despesas da Câmara por dia.</p>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="status" role="status">Carregando indicadores…</p>
+    <div id="report" hidden>
+      <section class="filters" aria-label="Filtros do relatório">
+        <div class="range">
+          <div class="presets" role="group" aria-label="Dias finais do recorte">
+            <button data-days="7">7 dias</button>
+            <button data-days="14">14 dias</button>
+            <button data-days="30" aria-pressed="true">30 dias</button>
+          </div>
+          <button id="dates" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+            <span id="period"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Baixar CSV</button>
+      </section>
+      <section class="metrics" aria-label="Selecione um indicador para analisar">
+        <button data-field="proposicoes" aria-pressed="true">
+          <span class="metric-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"/></svg>Proposições</span>
+          <strong></strong><span class="average"></span><span class="spark" aria-hidden="true"></span>
+        </button>
+        <button data-field="votacoes" aria-pressed="false">
+          <span class="metric-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11H5zM9 9l2 2 4-4M5 13l-3 5v3h20v-3l-3-5M2 18h20"/></svg>Votações</span>
+          <strong></strong><span class="average"></span><span class="spark" aria-hidden="true"></span>
+        </button>
+        <button data-field="despesas" aria-pressed="false">
+          <span class="metric-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></svg>Registros de despesas</span>
+          <strong></strong><span class="average"></span><span class="spark" aria-hidden="true"></span>
+        </button>
+      </section>
+      <div class="analysis">
+        <section class="chart panel" aria-labelledby="chart-title">
+          <div class="chart-head"><h2 id="chart-title"></h2>
+            <div class="view-switch" role="group" aria-label="Tipo de gráfico">
+              <button id="bars" aria-pressed="true" aria-label="Barras" title="Barras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9m7 11V3m7 17v-7" stroke-width="3.5"/></svg></button>
+              <button id="line" aria-pressed="false" aria-label="Linha" title="Linha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-8 5 5 7-9"/></svg></button>
+            </div>
+          </div>
+          <div class="legend"><span class="series"></span><span id="mean"></span></div>
+          <div id="scroller" tabindex="0" aria-label="Gráfico por data. Use as setas para percorrer os dias.">
+            <div id="plot"></div>
+          </div>
+          <p id="hint" hidden>Deslize o gráfico para ver as outras datas.</p>
+          <div id="day" aria-live="polite"></div>
+        </section>
+        <aside class="panel insights" aria-labelledby="insight-title">
+          <div class="insight-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg><h2 id="insight-title">Diagnóstico</h2></div>
+          <div id="findings" aria-live="polite"></div>
+        </aside>
+      </div>
+      <details id="table">
+        <summary><span>Dados por dia</span><span id="row-count"></span></summary>
+        <div class="table-wrap">
+          <table><thead><tr><th scope="col">Data</th><th scope="col">Proposições</th><th scope="col">Votações</th><th scope="col">Registros de despesas</th></tr></thead>
+          <tbody id="rows"></tbody><tfoot id="totals"></tfoot></table>
+        </div>
+      </details>
+    </div>
+    <footer>
+      <p>Dados abertos da Câmara dos Deputados. Recorte verificado em 12/12/2026.</p>
+      <a href="https://tbgrjdacfuoyocllkile.supabase.co/functions/v1/bussola-leitura" target="_blank" rel="noopener">Consulta pública no Supabase ↗</a>
+    </footer>
+  </main>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <form id="date-form">
+      <h2 id="picker-title">Escolher período</h2>
+      <p id="limits"></p>
+      <label>De<input required type="date" id="start"></label>
+      <label>Até<input required type="date" id="end"></label>
+      <p role="alert" id="error"></p>
+      <div><button type="button" id="cancel">Cancelar</button><button type="submit">Aplicar período</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
