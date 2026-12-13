@@ -115,12 +115,15 @@ function renderTable() {
   ).join("");
   const totals = Object.fromEntries(fields.map(key => [key, sum(rows, key)]));
   select("#totals").innerHTML = `<tr><th scope="row">Total</th>${cells(totals)}</tr>`;
+  select("#table thead th:nth-child(2)").textContent = inExplore() && hasFilters() ? "Proposições filtradas" : "Proposições";
   select("#row-count").textContent = rows.length === 1 ? "1 data" : rows.length + " datas";
 }
 
 function highlight(index) {
   activeDay = index;
   const row = rows[index];
+  select("#daily").hidden = !inExplore() || !row.proposicoes;
+  select("#daily").textContent = "Ver ementas de " + shortDate(row.dia) + " →";
   plot.querySelectorAll(".datum").forEach((node, i) => {
     node.classList.toggle("selected", i === index);
     node.setAttribute("aria-pressed", String(i === index));
@@ -132,6 +135,7 @@ function highlight(index) {
 }
 
 function renderPlot() {
+  hideTip();
   if (!rows.length) return;
   const count = rows.length;
   const values = rows.map(row => row[field]);
@@ -181,6 +185,7 @@ function renderPlot() {
 }
 
 function render() {
+  applyFilters();
   const first = rows[0].dia;
   const last = rows.at(-1).dia;
   select("#period").textContent = date(first) + " – " + date(last);
@@ -208,7 +213,9 @@ function centerDay() {
 }
 
 function exportCsv() {
-  const lines = [["Data", ...names], ...rows.map(row => [date(row.dia), ...fields.map(key => row[key])])];
+  const headers = [...names];
+  if(inExplore() && hasFilters()) headers[0] += " (filtradas)";
+  const lines = [["Data", ...headers], ...rows.map(row => [date(row.dia), ...fields.map(key => row[key])])];
   const content = lines.map(line => line.join(";")).join("\r\n");
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob(["\ufeff", content], {type:"text/csv;charset=utf-8"}));
@@ -289,6 +296,302 @@ async function init() {
   select("#report").hidden = false;
   bindControls();
   render();
+  loadProposals();
+}
+
+// A camada de detalhe complementa a série publicada. Se o arquivo faltar ou
+// divergir, os indicadores originais continuam acessíveis e o aviso fica visível.
+const unknown = "Sem classificação";
+const themes = select("#theme"), kinds = select("#kind"), quality = select("#quality"), search = select("#query");
+const tip = select("#tip");
+const fold = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const share = (part,total) => total ? format(part * 100 / total) + "%" : "—";
+const label = item => item.kind + " " + item.no + (item.year ? "/" + item.year : "");
+const inExplore = () => proposals.length > 0 && field === "proposicoes";
+const hasFilters = () => Boolean(themes.value || kinds.value || quality.value || search.value.trim());
+let kindPeers = [], proposals = [], filtered = [], byDay = new Map(), typeNames = {};
+let pageNumber = 0, onlyDay = "", expanded = false;
+const pageSize = 6;
+const reason = {
+  ata_exige_contexto:"Ata que exige contexto",
+  requerimento_de_procedimento:"Requerimento de procedimento",
+  parecer_com_encaminhamento_ou_referencia:"Parecer com encaminhamento ou referência",
+  substitutivo_com_referencia:"Substitutivo com referência"
+};
+
+// Usa nós de texto para exibir ementas e rótulos externos sem interpretar HTML.
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text != null) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+function rank(data,key) {
+  const counts = new Map();
+  for(const item of data) counts.set(item[key],(counts.get(item[key]) || 0)+1);
+  return [...counts].sort(([a,n],[b,m]) => m-n || a.localeCompare(b,"pt-BR"));
+}
+async function loadProposals() {
+  try {
+    const response = await fetch("proposicoes.json?v=3");
+    if (!response.ok) throw Error("Detalhe indisponível");
+    const {tipos,registros} = await response.json();
+    const daily = new Map(allRows.map(r=>[r.dia,0]));
+    const ids = new Set();
+    const records = registros.map(([id,day,kind,no,year,theme,flag,text])=>{
+      if(!daily.has(day) || !Number.isSafeInteger(id) || ids.has(id) || !Object.hasOwn(tipos,kind)) throw Error("Chave inválida");
+      daily.set(day,daily.get(day)+1);
+      ids.add(id);
+      const item = {id,day,kind,no,year,theme:theme || unknown,flag,text};
+      item.find = fold([label(item),id,text].join(" "));
+      return item;
+    });
+    if (!allRows.every(r=>daily.get(r.dia)===r.proposicoes)) throw Error("Contagem por dia divergente");
+    typeNames = tipos;
+    const options = [...new Set(records.map(item=>item.theme))].filter(t=>t!==unknown).sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    for (const value of [...options,unknown]) themes.add(new Option(value,value));
+    for (const [key,name] of Object.entries(tipos)) kinds.add(new Option(key+" · "+name,key));
+    // Links da demonstração aceitam apenas valores presentes no catálogo.
+    const params = new URLSearchParams(location.search);
+    for (const [key,control] of [["tema",themes],["tipo",kinds]]) {
+      if (Array.from(control.options).some(o=>o.value===params.get(key))) control.value=params.get(key);
+    }
+    proposals = records;
+    bindExploration();
+    render();
+  } catch(error) {
+    proposals = [];
+    select("#note").hidden = false;
+    select("#note").textContent = "Detalhes das proposições indisponíveis. Exibindo apenas os totais diários.";
+    render();
+  }
+}
+
+// Data, tema, tipo, triagem e texto são condições cumulativas. A contagem de
+// votações e despesas fica sempre no período, pois os vínculos são diferentes.
+function applyFilters() {
+  hideTip();
+  const first = rows[0].dia, last = rows.at(-1).dia;
+  rows = allRows.filter(r=>r.dia>=first && r.dia<=last);
+  select("#explore").hidden = select("#exploration").hidden = !inExplore();
+  select("#chart-actions").hidden = !inExplore();
+  select("#coverage").hidden = true;
+  if (!inExplore()) return;
+  const period = proposals.filter(p=>p.day>=first && p.day<=last);
+  const withTheme = period.filter(p=>p.theme!==unknown).length;
+  if (period.length && withTheme < period.length) {
+    select("#coverage").hidden = false;
+    select("#coverage").textContent = (withTheme ?
+      "A IA classificou "+format(withTheme)+" de "+format(period.length)+" proposições do período." :
+      "Nenhuma proposição deste período recebeu classificação da IA.")+
+      (last>"2026-12-04" ? " De 05 a 11/12, todos os registros da base estão sem classificação." : "");
+  }
+  const term = fold(search.value);
+  const base = period.filter(p=>{
+    if(term && !p.find.includes(term)) return false;
+    switch (quality.value) {
+      case "classified": return p.theme!==unknown;
+      case "flag": return !!p.flag;
+      case "ok": return !p.flag && p.theme!==unknown;
+      case "missing": return p.theme===unknown;
+      default: return true;
+    }
+  });
+  const isTheme = p=>!themes.value || p.theme===themes.value;
+  const isKind = p=>!kinds.value || p.kind===kinds.value;
+  filtered = base.filter(p=>isTheme(p) && isKind(p));
+  byDay = new Map(rows.map(row=>[row.dia,[]]));
+  for (const p of filtered) byDay.get(p.day).push(p);
+  const total = sum(rows,"proposicoes");
+  rows = rows.map(r=>({...r,proposicoes:byDay.get(r.dia).length}));
+  select("#scope").textContent = format(filtered.length)+" de "+format(total)+" proposições · Filtros exclusivos deste indicador";
+  select("#clear").disabled = !hasFilters();
+  // Preserve no endereço somente os dois eixos de análise, sem publicar a busca digitada.
+  const url = new URL(location.href);
+  for (const [key,control] of [["tema",themes],["tipo",kinds]]) {
+    if (control.value) url.searchParams.set(key,control.value);
+    else url.searchParams.delete(key);
+  }
+  if (url.href !== location.href) history.replaceState(null,"",url);
+  // Cada distribuição preserva as alternativas do próprio eixo. Assim, o
+  // usuário pode trocar de categoria sem remover o filtro anterior.
+  drawRank(themes,base.filter(isKind));
+  kindPeers = base.filter(isTheme);
+  drawRank(kinds,kindPeers);
+  describe();
+  pageNumber = 0;
+  onlyDay = "";
+  listItems();
+}
+function drawRank(control,data) {
+  const key = control.id;
+  const groups = rank(data,key);
+  const chart = select("#"+key+"-chart");
+  chart.replaceChildren();
+  const isType = key==="kind";
+  const title = control.value ? (isType ? "Comparação entre todos os tipos" : "Comparação entre todos os temas") : "Distribuição";
+  select("#"+key+"-caption").textContent = title+" · Base de "+format(data.length)+" proposições";
+  if (!groups.length) add(chart,"p","Sem registros para esta combinação.","empty");
+  let visible = groups;
+  if(isType) {
+    const more = select("#more");
+    more.hidden = groups.length<=11;
+    more.setAttribute("aria-expanded",String(expanded));
+    more.textContent = expanded ? "Mostrar os 11 principais" : "Ver todos os "+groups.length+" tipos";
+    if(!expanded) {
+      visible = groups.slice(0,11);
+      const chosen = groups.findIndex(([name])=>name===control.value);
+      if(chosen>=11) visible[10] = groups[chosen];
+    }
+  }
+  for(const [category,value] of visible) {
+    const button = add(chart,"button",null,"rank"+(category===unknown?" unassigned":""));
+    button.setAttribute("aria-pressed", String(category===control.value));
+    button.dataset.value=category;
+    const name = isType ? category+" · "+typeNames[category] : category;
+    button.title = name;
+    add(button,"span",name,"category");
+    const track = add(button,"span",null,"track");
+    add(track,"i").style.width = (100*value/groups[0][1])+"%";
+    add(button,"strong",format(value));
+    add(button,"span",share(value,data.length),"percent");
+    button.onclick=()=>{
+      control.value = category===control.value ? "" : category;
+      render();
+      Array.from(chart.children).find(b=>b.dataset.value===category)?.focus({preventScroll:true});
+    };
+  }
+}
+function describe() {
+  const box = select("#summary");
+  box.replaceChildren();
+  const n = filtered.length;
+  if(!n) { add(box,"p","Nenhuma proposição encontrada. Altere o período ou limpe os filtros."); return; }
+  const classified = filtered.filter(p=>p.theme!==unknown);
+  const flags = classified.filter(p=>p.flag).length;
+  const top = rank(classified,"theme")[0];
+  const common = rank(filtered,"kind")[0];
+  const stat = (title,text) => {
+    const node = add(box,"div");
+    add(node,"span",title);
+    add(node,"strong",text);
+  };
+  stat("Cobertura da IA",format(classified.length)+" de "+format(n)+" ("+share(classified.length,n)+")");
+  if(top) stat("Destaque entre as classificadas",top[0]+" · "+share(top[1],classified.length));
+  else stat("Sem classificação",format(n));
+  stat("Tipo mais frequente",common[0]+" · "+share(common[1],n));
+  stat("Revisão sugerida",format(flags));
+}
+
+// A lista abre o texto integral da ementa e dá acesso à ficha pública oficial.
+function listItems() {
+  const source = onlyDay ? byDay.get(onlyDay) : filtered;
+  const start = pageNumber*pageSize;
+  const items = select("#items");
+  items.replaceChildren();
+  const size = source.length;
+  const pages = Math.ceil(size/pageSize);
+  select("#whole").hidden = !onlyDay;
+  select("#count").textContent = (onlyDay ? date(onlyDay) : date(rows[0].dia)+" – "+date(rows.at(-1).dia))+" · "+
+    (size ? format(start+1)+"–"+format(Math.min(size,start+pageSize))+" de "+format(size) : "Nenhum resultado");
+  select(".pages").hidden = pages<=1;
+  select("#back").disabled = !pageNumber;
+  select("#next").disabled = pageNumber+1>=pages;
+  select("#page").textContent = "Página "+(pageNumber+1)+" de "+format(pages);
+  if(!size) add(items,"p","Nenhuma ementa para os filtros selecionados.","empty");
+  for(const item of source.slice(start,start+pageSize)){
+    const article = add(items,"article");
+    const meta = add(article,"div",null,"meta");
+    add(meta,"strong",label(item));
+    add(meta,"span",date(item.day));
+    add(meta,"span",item.theme,"badge"+(item.theme===unknown?" no-theme":""));
+    if(item.flag) add(meta,"span","Revisar · "+reason[item.flag],"flag");
+    const link = add(meta,"a","Ficha da Câmara ↗");
+    link.href = "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao="+item.id;
+    link.target = "_blank";
+    link.rel = "noopener";
+    add(article,"p",item.text || "Ementa não informada pela Câmara neste recorte.");
+  }
+}
+function goList(day="",page=0) {
+  onlyDay=day;
+  pageNumber=page;
+  listItems();
+  select("#doc-heading").focus({preventScroll:true});
+  select("#docs").scrollIntoView({block:"start"});
+}
+
+// O tooltip agrega as mesmas proposições da barra. A porcentagem usa o total
+// do dia e inclui a categoria sem tema para que nenhum registro seja omitido.
+function hideTip() {
+  tip.hidden = true;
+  plot.querySelector('[aria-describedby="tip"]')?.removeAttribute("aria-describedby");
+}
+function showTip(group) {
+  if (!inExplore() || !group) return hideTip();
+  hideTip();
+  const row = rows[Number(group.dataset.index)];
+  const items = byDay.get(row.dia);
+  tip.replaceChildren();
+  const head = add(tip,"div",null,"tip-head");
+  add(head,"strong",date(row.dia));
+  add(head,"span",format(items.length)+(items.length===1?" proposição":" proposições"));
+  for(const [theme,num] of rank(items,"theme")){
+    const line = add(tip,"div",null,"tip-row");
+    add(line,"span",theme);
+    add(line,"b",format(num));
+    add(line,"small",share(num,items.length));
+  }
+  if(!items.length) add(tip,"p","Nenhum registro nesta data.");
+  tip.hidden = false;
+  const box=group.getBoundingClientRect();
+  const width=tip.offsetWidth, height=tip.offsetHeight;
+  let left=box.right+10;
+  if(left+width>innerWidth-10) left=box.left-width-10;
+  let top=box.top+(box.height-height)/2;
+  if(innerWidth<720) top=box.top-height-6>=6 ? box.top-height-6 : box.bottom+5;
+  tip.style.left=Math.max(8,Math.min(innerWidth-width-8,left))+"px";
+  tip.style.top=Math.max(8,Math.min(innerHeight-height-8,top))+"px";
+  tip.style.pointerEvents="none";
+  group.setAttribute("aria-describedby","tip");
+}
+function bindExploration() {
+  for (const filter of [themes,kinds,quality]) filter.onchange=render;
+  search.oninput=render;
+  select("#clear").onclick=()=>{
+    for(const f of [themes,kinds,quality,search]) f.value="";
+    expanded=false;
+    render();
+  };
+  select("#more").onclick=()=>{
+    expanded=!expanded;
+    drawRank(kinds,kindPeers);
+    if(!expanded) select("#kind-chart").scrollIntoView({block:"nearest"});
+  };
+  select("#back").onclick=()=>goList(onlyDay,pageNumber-1);
+  select("#next").onclick=()=>goList(onlyDay,pageNumber+1);
+  select("#whole").onclick=()=>goList();
+  select("#daily").onclick=()=>goList(rows[activeDay].dia);
+  plot.addEventListener("pointerover",e=>{if(e.pointerType==="mouse") showTip(e.target.closest(".datum"));});
+  plot.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse") hideTip();});
+  plot.addEventListener("click",e=>showTip(e.target.closest(".datum")));
+  plot.addEventListener("focusin",e=>showTip(e.target.closest(".datum")));
+  plot.addEventListener("focusout",hideTip);
+  plot.addEventListener("keydown",e=>{
+    if(e.key==="Enter" || e.key===" "){e.preventDefault();showTip(e.target.closest(".datum"));}
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Escape") hideTip();});
+  document.addEventListener("pointerdown",e=>{if(!plot.contains(e.target)) hideTip();});
+  document.addEventListener("scroll",()=>{
+    const current = plot.querySelector('[aria-describedby="tip"]');
+    if (!current || tip.hidden) return;
+    const point = current.getBoundingClientRect(), frame = select("#scroller").getBoundingClientRect();
+    if(point.right<=frame.left || point.left>=frame.right || point.top>=innerHeight || point.bottom<=0) hideTip();
+    else showTip(current);
+  },true);
+  document.addEventListener("touchmove",hideTip,{passive:true});
+  document.addEventListener("wheel",hideTip,{passive:true});
 }
 
 init().catch(() => {

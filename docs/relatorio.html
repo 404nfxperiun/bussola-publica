@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare proposições, votações e registros de despesas da Câmara em uma janela de 30 dias.">
   <title>Relatório legislativo | Bússola Pública</title>
-  <link rel="stylesheet" href="relatorio.css?v=2">
-  <script src="relatorio.js?v=2" defer></script>
+  <link rel="stylesheet" href="relatorio.css?v=3">
+  <script src="relatorio.js?v=3" defer></script>
 </head>
 <body>
   <header>
@@ -54,6 +54,22 @@
           <strong></strong><span class="average"></span><span class="spark" aria-hidden="true"></span>
         </button>
       </section>
+      <section id="explore" aria-label="Filtros das proposições" hidden>
+        <div class="tools">
+          <label>Classificação da IA<select id="theme"><option value="">Todos os temas</option></select></label>
+          <label>Tipo de proposição<select id="kind"><option value="">Todos os tipos</option></select></label>
+          <label>Triagem<select id="quality">
+            <option value="">Todas as situações</option><option value="classified">Com classificação</option>
+            <option value="flag">Revisão sugerida</option><option value="ok">Sem sinal de revisão</option>
+            <option value="missing">Sem classificação</option>
+          </select></label>
+          <label>Buscar na ementa ou pelo número<input type="search" id="query" placeholder="Ex. vacinação ou PL 6255" maxlength="180"></label>
+          <button id="clear">Limpar filtros</button>
+        </div>
+        <div class="context"><span id="scope" aria-live="polite"></span><a href="#mix">Gráficos por tema e tipo ↓</a><a href="#docs">Ver ementas ↓</a></div>
+      </section>
+      <p id="coverage" hidden></p>
+      <p id="note" hidden></p>
       <div class="analysis">
         <section class="chart panel" aria-labelledby="chart-title">
           <div class="chart-head"><h2 id="chart-title"></h2>
@@ -68,12 +84,43 @@
           </div>
           <p id="hint" hidden>Deslize o gráfico para ver as outras datas.</p>
           <div id="day" aria-live="polite"></div>
+          <div id="chart-actions" hidden><button id="daily" hidden></button><span>Passe o mouse ou toque no gráfico para ver os temas do dia.</span></div>
         </section>
         <aside class="panel insights" aria-labelledby="insight-title">
           <div class="insight-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg><h2 id="insight-title">Diagnóstico</h2></div>
           <div id="findings" aria-live="polite"></div>
         </aside>
       </div>
+      <div id="exploration" hidden>
+        <section id="mix" aria-labelledby="mix-heading">
+          <div class="intro"><div><p class="eyebrow">Perfil das proposições</p>
+            <h2 id="mix-heading">Temas e tipos legislativos</h2></div>
+            <p>Selecione uma barra para filtrar. Selecione de novo para desfazer.</p>
+          </div>
+          <div id="summary" aria-live="polite"></div>
+          <div class="facets">
+            <section class="panel">
+              <h2>Classificação da ementa</h2>
+              <p id="theme-caption"></p>
+              <div id="theme-chart"></div>
+            </section>
+            <section class="panel">
+              <h2>Tipo de proposição</h2>
+              <p id="kind-caption"></p>
+              <div id="kind-chart"></div>
+              <button id="more" aria-expanded="false" aria-controls="kind-chart">Ver todos os tipos</button>
+            </section>
+          </div>
+          <p class="method">A IA compara a ementa com dez temas. A triagem indica textos que podem exigir contexto, como atas e requerimentos de procedimento. “Sem classificação” inclui registros sem tema atribuído, com ou sem ementa.</p>
+        </section>
+        <section class="panel" id="docs" aria-labelledby="doc-heading">
+          <div class="intro"><h2 id="doc-heading" tabindex="-1">Ementas das proposições</h2><a href="#explore">Ajustar filtros ↑</a></div>
+          <div class="doc-filter"><span id="count" aria-live="polite"></span><button id="whole" hidden>Voltar ao período completo</button></div>
+          <div id="items"></div>
+          <div class="pages"><button id="back">← Anterior</button><span id="page"></span><button id="next">Próxima →</button></div>
+        </section>
+      </div>
+      <div id="tip" role="tooltip" hidden></div>
       <details id="table">
         <summary><span>Dados por dia</span><span id="row-count"></span></summary>
         <div class="table-wrap">

@@ -8,6 +8,14 @@ O Bússola Pública organiza dados abertos da Câmara dos Deputados para consult
 - [Relatório público de 30 dias](https://404nfxperiun.github.io/bussola-publica/relatorio.html)
 - [Pitch animado](https://404nfxperiun.github.io/bussola-publica/apresentacao.html) e [versão PDF de seis slides](https://404nfxperiun.github.io/bussola-publica/Bussola_Publica_Pitch.pdf)
 
+### Como explorar o relatório
+
+O recorte da apresentação vai de **12/11 a 11/12/2026**. Selecione **Proposições** e passe o mouse ou toque em uma data para ver a contagem e a participação de cada tema no dia. Use as barras para cruzar tema e tipo. [Abra o exemplo de Tecnologia e PL](https://404nfxperiun.github.io/bussola-publica/relatorio.html?tema=Tecnologia&tipo=PL) para consultar as ementas dos 19 projetos de lei e acessar as fichas da Câmara.
+
+A IA atribuiu um tema a 5.960 das 8.161 proposições. As outras 2.201 aparecem como **Sem classificação**. A triagem sinaliza 1.994 classificações para revisão. O filtro de tema só afeta proposições. Cada gráfico de distribuição mantém as alternativas do próprio eixo e aplica os demais filtros. Os diagnósticos, a série diária e a lista de ementas usam a interseção completa.
+
+O arquivo `docs/proposicoes.json` é um retrato da entrega. Cada registro traz, na ordem, ID, data, sigla, número, ano, tema, motivo de revisão e ementa. O cruzamento usa `prata.proposicoes` e `ouro.qualidade_temas` pelo ID, preservando propostas sem tema. O relatório verifica as contagens diárias contra `docs/dados-publicados.json` antes de habilitar a exploração.
+
 ## Etapa 3 no Supabase
 
 O banco PostgreSQL recebeu **30 dias de dados**, de **20 de outubro a 18 de novembro de 2026**, em três camadas. A Bronze guarda 1.116 páginas de JSON e o relatório de qualidade. A Prata contém 21 partidos, 516 deputados, 6.199 proposições, 1.389 votações e 7.199 despesas validadas. A Ouro apresenta os indicadores dos 30 dias, com zeros nos dias sem registros.
