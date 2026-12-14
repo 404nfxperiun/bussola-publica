@@ -80,3 +80,19 @@ jobs:
           else
             python -B executar_incremental.py
           fi
+
+      - name: Classificar ementas e verificar cobertura da entrega
+        if: steps.prazo.outputs.permitido == 'true'
+        env:
+          BUSSOLA_N8N_DATABASE_URL: ${{ secrets.BUSSOLA_N8N_DATABASE_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SOMENTE_VALIDAR: ${{ inputs.somente_validar }}
+          PGSSLMODE: verify-full
+        run: |
+          export PGSSLROOTCERT="$RUNNER_TEMP/bussola-supabase-ca.crt"
+          if [[ "$SOMENTE_VALIDAR" == "true" ]]; then
+            python -B classificar_diario.py --validar
+          else
+            python -B classificar_diario.py
+          fi
+          python -B atualizar_relatorio.py --conferir
