@@ -64,3 +64,9 @@ A conferência de 12/12 confirmou 9.668 de 9.668 ementas elegíveis classificada
 A ingestão diária continuou após o fechamento do recorte. Em 12/12, havia 2.129 ementas novas pendentes de classificação na Prata. O roteiro de lotes continua disponível para esses dados.
 
 [Evidência da ampliação e da conferência no Supabase](evidencias/ampliacao-etapa4.json)
+
+## Conferência de 13/12/2026
+
+As 2.129 pendências foram resolvidas em 22 lotes com o catálogo original. O processamento consumiu 105.489 tokens de entrada, com custo de referência de US$ 0,00210978. Uma nova execução consumiu zero tokens. O histórico do banco entre 20/10 e 12/12 passou a ter 11.797 ementas classificadas e 112 proposições sem texto.
+
+No recorte de 30 dias da entrega, as 8.089 ementas disponíveis receberam tema. Há 72 proposições sem ementa. A triagem sinalizou 2.899 rótulos para revisão. O indicador de cobertura usa as ementas disponíveis como denominador. O gráfico e os percentuais do tooltip incluem todas as proposições do dia. [Contagens verificadas](evidencias/cobertura-entrega.json).

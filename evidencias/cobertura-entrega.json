@@ -1,0 +1,31 @@
+{
+  "verificado_em": "2026-12-13",
+  "janela_relatorio": {
+    "inicio": "2026-11-12",
+    "fim": "2026-12-11",
+    "proposicoes": 8161,
+    "sem_ementa": 72,
+    "elegiveis": 8089,
+    "classificadas": 8089,
+    "pendentes": 0,
+    "triagem_revisar": 2899,
+    "tecnologia": 495,
+    "tecnologia_pl": 26
+  },
+  "correcao": {
+    "modelo": "text-embedding-3-small",
+    "lotes": 22,
+    "novas_classificacoes": 2129,
+    "tokens_entrada": 105489,
+    "custo_referencia_usd": "0.00210978",
+    "reexecucao_tokens": 0
+  },
+  "historico_banco": {
+    "inicio": "2026-10-20",
+    "fim": "2026-12-12",
+    "proposicoes": 11909,
+    "classificadas": 11797,
+    "sem_ementa": 112,
+    "pendentes": 0
+  }
+}

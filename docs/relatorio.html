@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare proposições, votações e registros de despesas da Câmara em uma janela de 30 dias.">
   <title>Relatório legislativo | Bússola Pública</title>
-  <link rel="stylesheet" href="relatorio.css?v=3">
-  <script src="relatorio.js?v=3" defer></script>
+  <link rel="stylesheet" href="relatorio.css?v=4">
+  <script src="relatorio.js?v=4" defer></script>
 </head>
 <body>
   <header>
@@ -61,7 +61,7 @@
           <label>Triagem<select id="quality">
             <option value="">Todas as situações</option><option value="classified">Com classificação</option>
             <option value="flag">Revisão sugerida</option><option value="ok">Sem sinal de revisão</option>
-            <option value="missing">Sem classificação</option>
+            <option value="missing">Sem ementa</option>
           </select></label>
           <label>Buscar na ementa ou pelo número<input type="search" id="query" placeholder="Ex. vacinação ou PL 6255" maxlength="180"></label>
           <button id="clear">Limpar filtros</button>
@@ -111,7 +111,7 @@
               <button id="more" aria-expanded="false" aria-controls="kind-chart">Ver todos os tipos</button>
             </section>
           </div>
-          <p class="method">A IA compara a ementa com dez temas. A triagem indica textos que podem exigir contexto, como atas e requerimentos de procedimento. “Sem classificação” inclui registros sem tema atribuído, com ou sem ementa.</p>
+          <p class="method">A IA compara a ementa com dez temas. A triagem indica textos que podem exigir contexto, como atas e requerimentos de procedimento. A cobertura considera apenas as proposições com ementa. As demais entram nos totais e aparecem como “Sem ementa”.</p>
         </section>
         <section class="panel" id="docs" aria-labelledby="doc-heading">
           <div class="intro"><h2 id="doc-heading" tabindex="-1">Ementas das proposições</h2><a href="#explore">Ajustar filtros ↑</a></div>
@@ -130,7 +130,7 @@
       </details>
     </div>
     <footer>
-      <p>Dados abertos da Câmara dos Deputados. Recorte verificado em 12/12/2026.</p>
+      <p>Dados abertos da Câmara dos Deputados. Recorte verificado em 13/12/2026.</p>
       <a href="https://tbgrjdacfuoyocllkile.supabase.co/functions/v1/bussola-leitura" target="_blank" rel="noopener">Consulta pública no Supabase ↗</a>
     </footer>
   </main>

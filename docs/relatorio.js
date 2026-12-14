@@ -301,7 +301,7 @@ async function init() {
 
 // A camada de detalhe complementa a série publicada. Se o arquivo faltar ou
 // divergir, os indicadores originais continuam acessíveis e o aviso fica visível.
-const unknown = "Sem classificação";
+const unknown = "Pendente de IA", noText = "Sem ementa";
 const themes = select("#theme"), kinds = select("#kind"), quality = select("#quality"), search = select("#query");
 const tip = select("#tip");
 const fold = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -334,7 +334,7 @@ function rank(data,key) {
 }
 async function loadProposals() {
   try {
-    const response = await fetch("proposicoes.json?v=3");
+    const response = await fetch("proposicoes.json?v=4");
     if (!response.ok) throw Error("Detalhe indisponível");
     const {tipos,registros} = await response.json();
     const daily = new Map(allRows.map(r=>[r.dia,0]));
@@ -343,14 +343,14 @@ async function loadProposals() {
       if(!daily.has(day) || !Number.isSafeInteger(id) || ids.has(id) || !Object.hasOwn(tipos,kind)) throw Error("Chave inválida");
       daily.set(day,daily.get(day)+1);
       ids.add(id);
-      const item = {id,day,kind,no,year,theme:theme || unknown,flag,text};
+      const item = {id,day,kind,no,year,theme:theme || (text?.trim() ? unknown : noText),flag,text};
       item.find = fold([label(item),id,text].join(" "));
       return item;
     });
     if (!allRows.every(r=>daily.get(r.dia)===r.proposicoes)) throw Error("Contagem por dia divergente");
     typeNames = tipos;
-    const options = [...new Set(records.map(item=>item.theme))].filter(t=>t!==unknown).sort((a,b)=>a.localeCompare(b,"pt-BR"));
-    for (const value of [...options,unknown]) themes.add(new Option(value,value));
+    const options = [...new Set(records.map(item=>item.theme))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    for (const value of options) themes.add(new Option(value,value));
     for (const [key,name] of Object.entries(tipos)) kinds.add(new Option(key+" · "+name,key));
     // Links da demonstração aceitam apenas valores presentes no catálogo.
     const params = new URLSearchParams(location.search);
@@ -379,22 +379,25 @@ function applyFilters() {
   select("#coverage").hidden = true;
   if (!inExplore()) return;
   const period = proposals.filter(p=>p.day>=first && p.day<=last);
-  const withTheme = period.filter(p=>p.theme!==unknown).length;
-  if (period.length && withTheme < period.length) {
+  const eligible = period.filter(p=>p.theme!==noText).length;
+  const pending = period.filter(p=>p.theme===unknown).length;
+  const missing = period.length - eligible;
+  if (period.length) {
     select("#coverage").hidden = false;
-    select("#coverage").textContent = (withTheme ?
-      "A IA classificou "+format(withTheme)+" de "+format(period.length)+" proposições do período." :
-      "Nenhuma proposição deste período recebeu classificação da IA.")+
-      (last>"2026-12-04" ? " De 05 a 11/12, todos os registros da base estão sem classificação." : "");
+    select("#coverage").textContent = (eligible
+      ? "A IA classificou "+format(eligible-pending)+" de "+format(eligible)+" ementas disponíveis."
+      : "Nenhuma ementa disponível neste período.")+
+      (missing ? " Sem ementa na Câmara · "+format(missing)+"." : "")+
+      (pending ? " Pendentes de classificação · "+format(pending)+"." : "");
   }
   const term = fold(search.value);
   const base = period.filter(p=>{
     if(term && !p.find.includes(term)) return false;
     switch (quality.value) {
-      case "classified": return p.theme!==unknown;
+      case "classified": return p.theme!==unknown && p.theme!==noText;
       case "flag": return !!p.flag;
-      case "ok": return !p.flag && p.theme!==unknown;
-      case "missing": return p.theme===unknown;
+      case "ok": return !p.flag && p.theme!==unknown && p.theme!==noText;
+      case "missing": return p.theme===noText;
       default: return true;
     }
   });
@@ -446,7 +449,7 @@ function drawRank(control,data) {
     }
   }
   for(const [category,value] of visible) {
-    const button = add(chart,"button",null,"rank"+(category===unknown?" unassigned":""));
+    const button = add(chart,"button",null,"rank"+(category===unknown || category===noText?" unassigned":""));
     button.setAttribute("aria-pressed", String(category===control.value));
     button.dataset.value=category;
     const name = isType ? category+" · "+typeNames[category] : category;
@@ -468,7 +471,7 @@ function describe() {
   box.replaceChildren();
   const n = filtered.length;
   if(!n) { add(box,"p","Nenhuma proposição encontrada. Altere o período ou limpe os filtros."); return; }
-  const classified = filtered.filter(p=>p.theme!==unknown);
+  const classified = filtered.filter(p=>p.theme!==unknown && p.theme!==noText);
   const flags = classified.filter(p=>p.flag).length;
   const top = rank(classified,"theme")[0];
   const common = rank(filtered,"kind")[0];
@@ -477,9 +480,10 @@ function describe() {
     add(node,"span",title);
     add(node,"strong",text);
   };
-  stat("Cobertura da IA",format(classified.length)+" de "+format(n)+" ("+share(classified.length,n)+")");
+  const eligible = filtered.filter(p=>p.theme!==noText).length;
+  stat("Cobertura das ementas",eligible ? format(classified.length)+" de "+format(eligible)+" ("+share(classified.length,eligible)+")" : "Sem ementa");
   if(top) stat("Destaque entre as classificadas",top[0]+" · "+share(top[1],classified.length));
-  else stat("Sem classificação",format(n));
+  else stat("Sem tema atribuído",format(n));
   stat("Tipo mais frequente",common[0]+" · "+share(common[1],n));
   stat("Revisão sugerida",format(flags));
 }
@@ -505,7 +509,7 @@ function listItems() {
     const meta = add(article,"div",null,"meta");
     add(meta,"strong",label(item));
     add(meta,"span",date(item.day));
-    add(meta,"span",item.theme,"badge"+(item.theme===unknown?" no-theme":""));
+    add(meta,"span",item.theme,"badge"+(item.theme===unknown || item.theme===noText?" no-theme":""));
     if(item.flag) add(meta,"span","Revisar · "+reason[item.flag],"flag");
     const link = add(meta,"a","Ficha da Câmara ↗");
     link.href = "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao="+item.id;
