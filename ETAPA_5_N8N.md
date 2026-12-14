@@ -54,3 +54,11 @@ A [execução manual nº 5](https://nf404-xperiun.app.n8n.cloud/workflow/wxN0a6c
 Para reproduzir, importe a [exportação do workflow](workflows/05-ingestao-incremental-cloud.json) e vincule uma credencial GitHub com acesso ao repositório e permissão **Actions: Read and write**. No GitHub, configure `BUSSOLA_N8N_DATABASE_URL` e `BUSSOLA_SUPABASE_CA` nos segredos do Actions. Use uma conexão Session pooler com `sslmode=verify-full` e o usuário dedicado à carga. O executor oferece o modo `somente_validar` para testar a conexão antes de publicar. Para o e-mail, vincule a credencial Gmail OAuth2 da equipe ao nó **Enviar resumo por Gmail**.
 
 [Disponibilidade do nó Execute Command](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executecommand)
+
+## Classificação depois da carga
+
+O fluxo de ingestão do n8n Cloud mantém a agenda e o encerramento em 15/12/2026. O executor do GitHub Actions roda também [classificar_diario.py](classificar_diario.py) após a carga, inclusive quando não chega um dia novo. O usuário de ingestão precisa das [permissões de leitura do catálogo e execução do cosseno](sql/etapa5_ia_diaria.sql). A chave OPENAI_API_KEY fica nos segredos do Actions. O modo somente_validar consulta a cobertura sem chamar a OpenAI.
+
+A rotina confere o piloto e os dez temas antes de solicitar até 100 vetores por lote. Acima de 3.000 pendências ou com ementa acima de 8.000 bytes, a execução para para revisão. Cada lote confirmado é preservado. Uma falha antes da confirmação pode gerar nova cobrança no reenvio. O log mostra contagens, tokens e custo estimado. Os testes podem ser executados com `python -m unittest discover`.
+
+O relatório mantém as datas da apresentação, de 12/11 a 11/12/2026. A cada execução, `python atualizar_relatorio.py --conferir` detecta divergências com o Supabase. Para incorporar uma revisão desse período, execute `python atualizar_relatorio.py` com a conexão local do arquivo .env.n8n. Confira os totais e publique docs/proposicoes.json no GitHub. Dias posteriores ficam no banco e no resumo da automação.
